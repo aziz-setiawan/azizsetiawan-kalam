@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0B5C4B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Dwi Ayu Kalam">
-<title>Dwi Ayu Kalam — Susun Urutan Kata Ayat</title>
+<meta name="apple-mobile-web-app-title" content="AzizSetiawan Kalam">
+<title>AzizSetiawan Kalam — Susun Urutan Kata Ayat</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -179,7 +179,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 10px 6px
 <body>
 <header>
   <button class="icon-btn" onclick="toggleSidebar(true)" aria-label="Menu">☰</button>
-  <h1>DWI AYU KALAM</h1>
+  <h1>AZIZSETIAWAN KALAM</h1>
   <div class="logo">🕌</div>
 </header>
 <div class="overlay" id="overlay" onclick="toggleSidebar(false)"></div>
@@ -247,7 +247,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 10px 6px
   <div class="card" style="text-align:center">
     <div class="logo" style="width:56px;height:56px;border-radius:19px;font-size:27px;margin:auto">🕌</div>
     <h3 style="margin-top:12px">Gratis Tanpa Iklan &amp; Langganan</h3>
-    <p class="sub">Dwi Ayu Kalam berkomitmen gratis untuk semua. Pasang di layar utama HP-mu, atau dukung dengan membagikannya ke keluarga dan teman.</p>
+    <p class="sub">AzizSetiawan Kalam berkomitmen gratis untuk semua. Pasang di layar utama HP-mu, atau dukung dengan membagikannya ke keluarga dan teman.</p>
     <div class="btn-row">
       <button class="btn" onclick="installApp()">📱 Install Aplikasi</button>
       <button class="btn gold" onclick="showPage('support')">💛 Support</button>
@@ -358,7 +358,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 10px 6px
 <!-- ===== SUPPORT ===== -->
 <section id="support" class="page">
   <button class="back-btn" onclick="showPage('home')">← Beranda</button>
-  <div class="page-title"><h2>💛 Support</h2><p>Dukung Dwi Ayu Kalam agar terus gratis dan bermanfaat.</p></div>
+  <div class="page-title"><h2>💛 Support</h2><p>Dukung AzizSetiawan Kalam agar terus gratis dan bermanfaat.</p></div>
   <div class="card" style="text-align:center">
     <div style="font-size:44px">🤲</div>
     <h3 style="margin-top:8px">Jazakumullahu Khairan</h3>
@@ -378,7 +378,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 10px 6px
     <div style="text-align:center"><div class="logo" style="width:72px;height:72px;border-radius:24px;font-size:34px;margin:auto" id="profilAvatar">🕌</div>
     <h3 style="margin-top:12px" id="profilNameView">Hamba Allah</h3>
     <p class="sub" id="profilProgress"></p></div>
-    <div class="field" style="margin-top:18px"><label>Nama tampilan</label><input id="profilName" placeholder="Contoh: Dwi Ayu"></div>
+    <div class="field" style="margin-top:18px"><label>Nama tampilan</label><input id="profilName" placeholder="Contoh: Aziz Setiawan"></div>
     <div class="btn-row"><button class="btn" onclick="saveProfil()">💾 Simpan Profil</button></div>
   </div>
 </section>
@@ -394,12 +394,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 10px 6px
       <div class="field"><label>Lokasi jadwal sholat &amp; kiblat</label>
         <button class="btn ghost" style="width:100%;text-align:left" onclick="openLocationSearch()">📍 <span id="setLocLabel">Jakarta</span> — ganti lokasi</button></div>
     </div>
-    <p class="sub" style="margin-top:14px">Dwi Ayu Kalam · gratis tanpa iklan · data tersimpan di perangkatmu.</p>
+    <p class="sub" style="margin-top:14px">AzizSetiawan Kalam · gratis tanpa iklan · data tersimpan di perangkatmu.</p>
     <div class="btn-row"><button class="btn gold" onclick="installApp()">📱 Install Aplikasi</button></div>
   </div>
 </section>
 </main>
-<footer>Dibuat oleh DWI AYU</footer>
+<footer>Dibuat oleh AZIZ SETIAWAN</footer>
 <div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalBox"></div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -457,7 +457,7 @@ function renderSidebar(){
  const name=store.get("name","Hamba Allah");
  $("sidebar").innerHTML=`
   <div style="display:flex;align-items:center;gap:12px;padding:4px 8px">
-    <div class="logo">🕌</div><div style="flex:1"><strong style="font-size:15px;letter-spacing:.6px">DWI AYU KALAM</strong>
+    <div class="logo">🕌</div><div style="flex:1"><strong style="font-size:15px;letter-spacing:.6px">AZIZSETIAWAN KALAM</strong>
     <div style="font-size:10.5px;letter-spacing:1.6px;color:var(--muted);font-weight:800">DASHBOARD BELAJAR</div></div>
     <button class="icon-btn" onclick="toggleSidebar(false)" aria-label="Tutup">✕</button>
   </div>
@@ -470,7 +470,7 @@ function renderSidebar(){
    <button class="btn" style="width:100%" onclick="installApp()">📱 Install Aplikasi</button>
    <button class="side-item" style="margin-top:10px" onclick="toggleSidebar(false);openWhatsNew()"><span class="si" style="background:#FFF3D6">✨</span><span class="grow2">Apa yang Baru<small>Versi ${APP_VERSION} Log</small></span></button>
    <button class="btn gold" style="width:100%;margin-top:10px" onclick="showPage('profil')">Login</button>
-   <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:14px">Dwi Ayu Kalam · gratis tanpa iklan</p>
+   <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:14px">AzizSetiawan Kalam · gratis tanpa iklan</p>
   </div>`;
 }
 function toggleSidebar(open){$("sidebar").classList.toggle("open",open);$("overlay").classList.toggle("show",open)}
@@ -1059,7 +1059,7 @@ function saveProfil(){
  store.set("name",name);renderSidebar();renderProfil();renderGreeting();toast("Profil tersimpan 👤");
 }
 async function shareApp(){
- const data={title:"Dwi Ayu Kalam",text:"Belajar Al-Qur'an, hadits, dan dzikir gratis tanpa iklan di Dwi Ayu Kalam",url:location.href};
+ const data={title:"AzizSetiawan Kalam",text:"Belajar Al-Qur'an, hadits, dan dzikir gratis tanpa iklan di AzizSetiawan Kalam",url:location.href};
  if(navigator.share){try{await navigator.share(data)}catch(e){}}
  else copyText(location.href);
 }
@@ -1076,7 +1076,7 @@ function closeModal(){$("modalBg").classList.remove("show")}
 function modalHead(title,ver){return `<div class="modal-head"><h3>${title}</h3>${ver?`<span class="ver">Versi ${ver}</span>`:""}<button class="x" onclick="closeModal()" aria-label="Tutup">✕</button></div>`}
 function openWhatsNew(){
  openModal(modalHead("Apa yang Baru?",APP_VERSION)+`<div class="modal-body">
-  <p class="sub">Assalamu'alaikum! Pembaruan Dwi Ayu Kalam kali ini:</p>
+  <p class="sub">Assalamu'alaikum! Pembaruan AzizSetiawan Kalam kali ini:</p>
   <ul>
    <li>📍 <strong>Lokasi Seluruh Indonesia</strong> — cari semua kota/kabupaten untuk jadwal sholat &amp; kiblat, plus tombol GPS "Pakai lokasi saya".</li>
    <li>🧭 <strong>Arah Kiblat</strong> — derajat persis dari lokasimu, kompas HP.</li>
