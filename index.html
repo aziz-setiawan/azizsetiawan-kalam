@@ -117,7 +117,7 @@ body.dark .opt.wrong{background:#3D2222}
 @media(max-width:560px){.form-grid{grid-template-columns:1fr}.hijaiyah{grid-template-columns:repeat(4,1fr)}}
 .compass{width:230px;height:230px;margin:18px auto;border-radius:50%;border:3px solid var(--line);background:var(--surface);position:relative;box-shadow:var(--shadow)}
 .compass .n{position:absolute;top:9px;left:50%;transform:translateX(-50%);font-weight:900;color:#C0392B}
-.compass .needle{position:absolute;left:50%;top:50%;width:6px;height:96px;margin-left:-3px;transform-origin:50% 100%;transform:translateY(-100%) rotate(0deg)}
+.compass .needle{position:absolute;left:50%;top:50%;width:6px;height:96px;margin-left:-3px;transform-origin:50% 100%;transform:translateY(-100%) rotate(0deg);transition:transform .12s linear}
 .compass .needle:before{content:"";position:absolute;inset:0;background:linear-gradient(var(--gold),var(--green));border-radius:99px}
 .compass .kaaba{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-size:24px}
 .compass .hub{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--green);border:3px solid var(--gold)}
@@ -140,6 +140,40 @@ table.imsak{width:100%;border-collapse:collapse;font-size:13.5px}
 table.imsak td{padding:10px 6px;border-bottom:1px solid var(--line)}
 table.imsak td:last-child{text-align:right;font-weight:800}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 10px 6px}
+.prayer-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.prayer-top .avatar{width:40px;height:40px;border-radius:50%;background:#12241D;border:2px solid var(--gold);display:grid;place-items:center;font-size:19px;flex-shrink:0}
+.prayer-top .greet{flex:1;font-weight:800;font-size:14.5px;text-align:left;color:#fff}
+.login-pill{background:var(--gold);color:#3A2B00;font-weight:900;font-size:13px;padding:9px 18px;border-radius:99px;box-shadow:0 6px 16px rgba(242,183,5,.4)}
+.prayer-main{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.pill-row{display:flex;flex-direction:column;gap:8px}
+.pill-btn{border:1px solid #ffffff66;background:#ffffff14;color:#fff;font-weight:750;font-size:12.5px;padding:9px 14px;border-radius:99px;display:flex;justify-content:space-between;gap:14px;min-width:168px}
+.pill-btn:active{background:#ffffff30}
+.divider{display:flex;align-items:center;gap:10px;margin:16px 0 4px}
+.divider:before,.divider:after{content:"";flex:1;height:1px;background:#ffffff44}
+.divider span{width:9px;height:9px;background:var(--gold);transform:rotate(45deg);border-radius:2px}
+.times{grid-template-columns:repeat(6,1fr)}
+.time{padding:10px 2px}.time .ti{display:block;font-size:16px}.time small{font-size:10px;margin-top:3px}.time strong{font-size:12.5px}
+@media(max-width:560px){.times{gap:5px}.time strong{font-size:11px}.pill-btn{min-width:150px}}
+.menu-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 14px;box-shadow:var(--shadow);margin-top:18px}
+.menu-card .section-head{margin:0 2px 14px}
+.menu-item small{color:var(--muted);font-weight:650;font-size:10.5px;line-height:1.35}
+.modal-bg{position:fixed;inset:0;z-index:70;background:rgba(20,14,4,.55);display:none;align-items:center;justify-content:center;padding:18px}
+.modal-bg.show{display:flex}
+.modal{background:var(--surface);color:var(--text);border-radius:24px;max-width:460px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:fade .25s ease}
+.modal-head{background:linear-gradient(140deg,#083F33,var(--green));color:#fff;padding:18px 20px;border-radius:24px 24px 0 0;display:flex;align-items:center;gap:10px}
+.modal-head h3{flex:1;font-size:17px}
+.modal-head .ver{background:var(--gold);color:#3A2B00;font-size:11px;font-weight:900;padding:4px 10px;border-radius:99px}
+.modal-head .x{color:#fff;font-size:20px;width:34px;height:34px;border-radius:11px;background:#ffffff22}
+.modal-body{padding:18px 20px}
+.modal-body ul{margin:10px 0 4px 18px;font-size:13.5px;line-height:1.9;color:var(--muted)}
+.loc-result{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:9px;font-weight:750;font-size:13.5px}
+.loc-result small{color:var(--green2);font-weight:800}
+.hijri-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px;text-align:center}
+.hijri-grid .hd{font-size:10.5px;font-weight:900;color:var(--muted);padding:4px 0}
+.hijri-grid .day{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 0;font-size:13px;font-weight:750}
+.hijri-grid .day.today{background:var(--gold);color:#3A2B00;border-color:var(--gold)}
+.side-item .grow2{flex:1;min-width:0}.side-item .grow2 small{display:block;color:var(--muted);font-size:11px;font-weight:650;margin-top:1px}
+.side-item .baru{background:var(--gold);color:#3A2B00;font-size:8.5px;font-weight:900;padding:3px 7px;border-radius:99px}
 </style>
 </head>
 <body>
@@ -154,35 +188,70 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 10px 6px
 <!-- ===== BERANDA ===== -->
 <section id="home" class="page active">
   <div class="banner"><div class="bi">🤲</div><div><strong>Jazakumullahu Khairan</strong>
-    <p>Alhamdulillah, aplikasi ini gratis tanpa iklan dan tanpa langganan. Semoga bermanfaat untuk belajar Al-Qur'an, hadits, dan berdzikir setiap hari.</p></div></div>
+    <p>Allhamdulillah terima kasih para donatur sehingga aplikasi ini terus gratis tanpa iklan &amp; langganan, dan fiturnya terus update! Terus dukung aplikasi ini dengan share dan donasi seikhlasnya untuk pengembangan aplikasi!</p></div></div>
 
   <div class="prayer">
-    <div class="dates"><span id="hijriDate">Memuat tanggal Hijriyah…</span><span id="masehiDate"></span></div>
-    <div class="clock" id="liveClock">--:--:--</div>
-    <div class="next" id="nextPrayer">Memuat jadwal sholat…</div>
-    <select id="citySelect" onchange="changeCity(this.value)" aria-label="Pilih kota"></select>
+    <div class="prayer-top">
+      <div class="avatar">👤</div>
+      <button class="greet" id="greeting" onclick="showPage('profil')">Selamat datang, Tamu &gt;</button>
+      <button class="login-pill" onclick="showPage('profil')">➜ Login</button>
+    </div>
+    <div class="prayer-main">
+      <div>
+        <div style="color:#FFE9A8;font-weight:800;font-size:13px" id="hijriDate">Memuat tanggal Hijriyah…</div>
+        <div style="font-size:12.5px;opacity:.92;margin-top:3px" id="masehiDate"></div>
+        <div class="clock" id="liveClock">--:--:--</div>
+        <div class="next" id="nextPrayer">Memuat jadwal sholat…</div>
+      </div>
+      <div class="pill-row">
+        <button class="pill-btn" onclick="openHijriCalendar()"><span>Kalender Hijriyah</span><span>▾</span></button>
+        <button class="pill-btn" onclick="openKemenagInfo()"><span>Kemenag RI</span><span>▾</span></button>
+        <button class="pill-btn" onclick="openLocationSearch()"><span id="locLabel">📍 Jakarta</span><span>▾</span></button>
+      </div>
+    </div>
+    <div class="divider"><span></span></div>
     <div class="times" id="prayerTimes"></div>
   </div>
 
-  <div class="section-head"><h2>Menu Ibadah &amp; Belajar</h2><p>Pilih fitur untuk mulai belajar Al-Qur'an, hadits, atau berdzikir.</p></div>
-  <div class="menu-grid" id="menuGrid"></div>
+  <div class="menu-card">
+    <div class="section-head"><h2>Menu Ibadah &amp; Belajar</h2><p>Pilih fitur untuk mulai belajar Al-Qur'an, hadits, atau berdzikir.</p></div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
 
   <div class="card">
-    <h3>🌿 Ayat Hari Ini</h3>
-    <div class="arab center">فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ</div>
-    <p class="arti" style="text-align:center">“Maka ingatlah kepada-Ku, niscaya Aku ingat kepadamu. Bersyukurlah kepada-Ku, dan janganlah kamu ingkar kepada-Ku.”</p>
-    <p class="sub" style="text-align:center;font-weight:800">QS. Al-Baqarah : Ayat 152</p>
-    <div class="btn-row">
-      <button class="btn ghost" onclick="copyText('فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ — QS. Al-Baqarah: 152')">📋 Salin Ayat</button>
-      <button class="btn" onclick="openSurah(2)">📖 Buka Al-Qur'an</button>
+    <div class="tabs" style="margin-top:0">
+      <button class="tab active" id="tabAyat" onclick="switchAyatTab('ayat')">Ayat Hari Ini</button>
+      <button class="tab" id="tabRajab" onclick="switchAyatTab('rajab')">Doa Bulan Rajab</button>
+    </div>
+    <div id="ayatTabBody">
+      <div class="arab center">فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ</div>
+      <p class="arti" style="text-align:center">“Maka ingatlah kepada-Ku, niscaya Aku ingat kepadamu. Bersyukurlah kepada-Ku, dan janganlah kamu ingkar kepada-Ku.”</p>
+      <p class="sub" style="text-align:center;font-weight:800">QS. Al-Baqarah : Ayat 152</p>
+      <div class="btn-row">
+        <button class="btn ghost" onclick="copyText('فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ — QS. Al-Baqarah: 152')">📋 Salin</button>
+        <button class="btn" onclick="openSurah(2)">📖 Buka Al-Qur'an</button>
+      </div>
+    </div>
+    <div id="rajabTabBody" style="display:none">
+      <div class="arab center">اللَّهُمَّ بَارِكْ لَنَا فِي رَجَبَ وَشَعْبَانَ وَبَلِّغْنَا رَمَضَانَ</div>
+      <p class="latin" style="text-align:center">Allaahumma baarik lanaa fii Rajaba wa Sya'baana wa ballighnaa Ramadhaan</p>
+      <p class="arti" style="text-align:center">“Ya Allah, berkahilah kami di bulan Rajab dan Sya'ban, dan sampaikanlah kami ke bulan Ramadhan.”</p>
+      <p class="sub" style="text-align:center;font-weight:800">Doa menyambut Ramadhan (HR. Ahmad)</p>
+      <div class="btn-row">
+        <button class="btn ghost" onclick="copyText('اللَّهُمَّ بَارِكْ لَنَا فِي رَجَبَ وَشَعْبَانَ وَبَلِّغْنَا رَمَضَانَ — Ya Allah, berkahilah kami di bulan Rajab dan Sya\'ban, dan sampaikanlah kami ke bulan Ramadhan.')">📋 Salin</button>
+        <button class="btn" onclick="showPage('ramadhan')">🌙 Ramadhan</button>
+      </div>
     </div>
   </div>
 
   <div class="card" style="text-align:center">
-    <div style="font-size:38px">📱</div>
-    <h3 style="margin-top:8px">Install Aplikasi</h3>
-    <p class="sub">Pasang AzizSetiawan Kalam di layar utama HP-mu, buka tampil penuh dan bisa dipakai offline.</p>
-    <div class="btn-row"><button class="btn gold" onclick="installApp()">Pasang Sekarang</button></div>
+    <div class="logo" style="width:56px;height:56px;border-radius:19px;font-size:27px;margin:auto">🕌</div>
+    <h3 style="margin-top:12px">Gratis Tanpa Iklan &amp; Langganan</h3>
+    <p class="sub">AzizSetiawan Kalam berkomitmen gratis untuk semua. Pasang di layar utama HP-mu, atau dukung dengan membagikannya ke keluarga dan teman.</p>
+    <div class="btn-row">
+      <button class="btn" onclick="installApp()">📱 Install Aplikasi</button>
+      <button class="btn gold" onclick="showPage('support')">💛 Support</button>
+    </div>
   </div>
   
 </section>
@@ -260,7 +329,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 10px 6px
 <!-- ===== KIBLAT ===== -->
 <section id="kiblat" class="page">
   <button class="back-btn" onclick="showPage('home')">← Beranda</button>
-  <div class="page-title"><h2>🧭 Arah Kiblat</h2><p>Arah Ka'bah dari kota yang kamu pilih.</p></div>
+  <div class="page-title"><h2>🧭 Arah Kiblat</h2><p>Arah Ka'bah dari lokasimu di seluruh Indonesia.</p></div>
   <div class="card" id="kiblatBody"></div>
 </section>
 
@@ -317,13 +386,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 10px 6px
 <!-- ===== PENGATURAN ===== -->
 <section id="settings" class="page">
   <button class="back-btn" onclick="showPage('home')">← Beranda</button>
-  <div class="page-title"><h2>⚙️ Pengaturan</h2><p>Tema dan kota jadwal sholat tersimpan otomatis.</p></div>
+  <div class="page-title"><h2>⚙️ Pengaturan</h2><p>Tema dan lokasi jadwal sholat tersimpan otomatis. Semua kota/kabupaten di Indonesia tersedia.</p></div>
   <div class="card">
     <div class="form-grid">
       <div class="field"><label>Mode tampilan</label>
         <select id="setTheme" onchange="setTheme(this.value)"><option value="light">☀️ Terang</option><option value="dark">🌙 Gelap</option></select></div>
-      <div class="field"><label>Kota jadwal sholat</label>
-        <select id="setCity" onchange="changeCity(this.value)"></select></div>
+      <div class="field"><label>Lokasi jadwal sholat &amp; kiblat</label>
+        <button class="btn ghost" style="width:100%;text-align:left" onclick="openLocationSearch()">📍 <span id="setLocLabel">Jakarta</span> — ganti lokasi</button></div>
     </div>
     <p class="sub" style="margin-top:14px">AzizSetiawan Kalam · gratis tanpa iklan · data tersimpan di perangkatmu.</p>
     <div class="btn-row"><button class="btn gold" onclick="installApp()">📱 Install Aplikasi</button></div>
@@ -331,57 +400,76 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 10px 6px
 </section>
 </main>
 <footer>Dibuat oleh AZIZ SETIAWAN</footer>
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalBox"></div></div>
 <div class="toast" id="toast"></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
+const APP_VERSION="1.1.0";
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem("azk_"+k));return v??d}catch(e){return d}},set(k,v){localStorage.setItem("azk_"+k,JSON.stringify(v))}};
 function safe(v){return String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function toast(s){const t=$("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
 async function copyText(s){try{await navigator.clipboard.writeText(s);toast("Tersalin 📋")}catch(e){const ta=document.createElement("textarea");ta.value=s;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Tersalin 📋")}}
 const CITIES={Jakarta:{lat:-6.2088,lon:106.8456},Bandung:{lat:-6.9175,lon:107.6191},Surabaya:{lat:-7.2575,lon:112.7521},Pekalongan:{lat:-6.8886,lon:109.6753},Makassar:{lat:-5.1477,lon:119.4327}};
 let city=store.get("city","Jakarta"); if(!CITIES[city])city="Jakarta";
+let loc=store.get("loc",null); // {id,lokasi,lat,lon}
+function titleCase(s){return String(s||"").toLowerCase().replace(/\b\w/g,c=>c.toUpperCase())}
+function locationName(){return loc&&loc.lokasi?titleCase(loc.lokasi):city}
+function locationCoords(){if(loc&&loc.lat!=null&&loc.lon!=null)return{lat:loc.lat,lon:loc.lon};return CITIES[city]||CITIES.Jakarta}
+function updateLocationLabels(){const n=locationName();const a=$("locLabel");if(a)a.textContent="📍 "+n;const b=$("setLocLabel");if(b)b.textContent=n;renderMenuGrid()}
 const MENUS=[
- {id:"susun",icon:"🧩",label:"Susun Kalam",bg:"#E3F2E9"},
- {id:"quran",icon:"📖",label:"Al-Qur'an",bg:"#FFF3D6"},
- {id:"iqra",icon:"🔤",label:"Iqra & Tajwid",bg:"#E8E4FB"},
- {id:"doa",icon:"🤲",label:"Doa-Doa",bg:"#FDE8EF"},
- {id:"dzikir",icon:"📿",label:"Dzikir & Wirid",bg:"#E0F2F7"},
- {id:"kuis",icon:"🏆",label:"Kuis Hadits",bg:"#FFF0D9"},
- {id:"ramadhan",icon:"🌙",label:"Ramadhan",bg:"#E4E9FB",badge:"BARU"},
- {id:"kiblat",icon:"🧭",label:"Arah Kiblat",bg:"#E3F2E9",badge:"BARU"},
- {id:"umroh",icon:"🕋",label:"Panduan Umroh",bg:"#F3EAD9",badge:"BARU"},
- {id:"sholat",icon:"🕌",label:"Panduan Sholat",bg:"#E0F2F7",badge:"BARU"},
- {id:"jenazah",icon:"🌿",label:"Panduan Jenazah",bg:"#EAF3E4",badge:"BARU"},
- {id:"support",icon:"💛",label:"Support",bg:"#FFF3D6"},
+ {id:"susun",desc:"",icon:"🧩",label:"Susun Kalam",bg:"#E3F2E9"},
+ {id:"quran",desc:"Mushaf & Tajwid",icon:"📖",label:"Al-Qur'an",bg:"#FFF3D6"},
+ {id:"iqra",desc:"Hijaiyah & Kuis",icon:"🔤",label:"Iqra & Tajwid",bg:"#E8E4FB"},
+ {id:"doa",desc:"9 kategori doa",icon:"🤲",label:"Doa-Doa",bg:"#FDE8EF"},
+ {id:"dzikir",desc:"Pagi, petang & tasbih",icon:"📿",label:"Dzikir & Wirid",bg:"#E0F2F7"},
+ {id:"kuis",desc:"Uji wawasan",icon:"🏆",label:"Kuis Hadits",bg:"#FFF0D9"},
+ {id:"ramadhan",desc:"Imsakiyah & Khatam",icon:"🌙",label:"Ramadhan",bg:"#E4E9FB",badge:"BARU"},
+ {id:"kiblat",desc:"",icon:"🧭",label:"Arah Kiblat",bg:"#E3F2E9",badge:"BARU"},
+ {id:"umroh",desc:"Manasik & Thawaf",icon:"🕋",label:"Panduan Umroh",bg:"#F3EAD9",badge:"BARU"},
+ {id:"sholat",desc:"Panduan lengkap",icon:"🕌",label:"Panduan Sholat",bg:"#E0F2F7",badge:"BARU"},
+ {id:"jenazah",desc:"Mandikan s/d Kuburkan",icon:"🌿",label:"Panduan Jenazah",bg:"#EAF3E4",badge:"BARU"},
+ {id:"support",desc:"Dukung aplikasi",icon:"💛",label:"Support",bg:"#FFF3D6"},
  {id:"kisah-nabi",icon:"📜",label:"Kisah Nabi",bg:"#EFE9DC",soon:true},
  {id:"kisah-sahabat",icon:"⭐",label:"Kisah Sahabat",bg:"#EFE9DC",soon:true},
 ];
 const menuById=id=>MENUS.find(m=>m.id===id);
-function renderMenuGrid(){
- $("menuGrid").innerHTML=MENUS.map(m=>`<button class="menu-item ${m.soon?"disabled":""}" onclick="${m.soon?"toast('Segera hadir, insya Allah 🌿')":`showPage('${m.id}')`}">
-  ${m.badge?`<span class="badge">${m.badge}</span>`:""}${m.soon?`<span class="badge soon">SOON</span>`:""}
-  <span class="mi" style="background:${m.bg}">${m.icon}</span>${m.label}${m.soon?'<small style="color:var(--muted);font-weight:650">Coming Soon</small>':""}</button>`).join("");
+function menuDesc(m){
+ if(m.soon)return "Coming Soon";
+ if(m.id==="susun"){const n=Object.keys(localStorage).filter(k=>k.startsWith("azk_susun_")).length;return n+"/114 surah"}
+ if(m.id==="kiblat"){const c=locationCoords();return Math.round(qiblaBearing(c.lat,c.lon))+"° dari Utara"}
+ return m.desc||"";
 }
+function renderMenuGrid(){
+ const g=$("menuGrid");if(!g)return;
+ g.innerHTML=MENUS.map(m=>`<button class="menu-item ${m.soon?"disabled":""}" onclick="${m.soon?"toast('Segera hadir, insya Allah 🌿')":`showPage('${m.id}')`}">
+  ${m.badge?`<span class="badge">${m.badge}</span>`:""}
+  <span class="mi" style="background:${m.bg}">${m.icon}</span>${m.label}<small>${menuDesc(m)}</small></button>`).join("");
+}
+const SIDE_SUB={home:"Jadwal sholat & menu",susun:"Game hafalan ayat",quran:"Baca & terjemahan",iqra:"Hijaiyah, jilid & kuis",doa:"Kumpulan doa harian",dzikir:"Pagi, petang & tasbih",kuis:"Tebak hadits acak",ramadhan:"Imsakiyah & Khatam",kiblat:"Kompas & Ka'bah 3D",umroh:"Manasik & Thawaf",sholat:"Wajib, Sunnah & Insidental",jenazah:"Mandikan s/d Kuburkan","kisah-nabi":"Coming Soon","kisah-sahabat":"Coming Soon",support:"Dukung aplikasi",profil:"Nama & progres",settings:"Tema & lokasi"};
 function sideItem(id){
  const m=menuById(id);
- if(m)return `<button class="side-item ${m.soon?"disabled":""}" onclick="${m.soon?"toast('Segera hadir, insya Allah 🌿')":`showPage('${id}')`}"><span class="si" style="background:${m.bg}">${m.icon}</span>${m.label}${m.soon?'<span class="badge soon" style="position:static;margin-left:auto">SOON</span>':""}</button>`;
- const extra={home:["🏠","Beranda","#E3F2E9"],profil:["👤","Profil","#E8E4FB"],settings:["⚙️","Pengaturan","#EFE9DC"]}[id];
- return `<button class="side-item" onclick="showPage('${id}')"><span class="si" style="background:${extra[2]}">${extra[0]}</span>${extra[1]}</button>`;
+ const extra={home:["🏠","Beranda","#E3F2E9"],profil:["👤","Login / Profil","#E8E4FB"],settings:["⚙️","Pengaturan","#EFE9DC"],support:["💛","Support Us","#FFF3D6"]}[id];
+ const icon=m?m.icon:extra[0],label=m?m.label:extra[1],bg=m?m.bg:extra[2],soon=m&&m.soon;
+ return `<button class="side-item ${soon?"disabled":""}" onclick="${soon?"toast('Segera hadir, insya Allah 🌿')":`showPage('${id}')`}"><span class="si" style="background:${bg}">${icon}</span><span class="grow2">${label}<small>${SIDE_SUB[id]||""}</small></span>${m&&m.badge?'<span class="baru">BARU</span>':""}</button>`;
 }
 function renderSidebar(){
  const name=store.get("name","Hamba Allah");
  $("sidebar").innerHTML=`
   <div style="display:flex;align-items:center;gap:12px;padding:4px 8px">
-    <div class="logo">🕌</div><div><strong style="font-size:15px">AzizSetiawan Kalam</strong>
-    <div style="font-size:12px;color:var(--muted)">Assalamu'alaikum, ${safe(name)}</div></div>
+    <div class="logo">🕌</div><div style="flex:1"><strong style="font-size:15px;letter-spacing:.6px">AZIZSETIAWAN KALAM</strong>
+    <div style="font-size:10.5px;letter-spacing:1.6px;color:var(--muted);font-weight:800">DASHBOARD BELAJAR</div></div>
+    <button class="icon-btn" onclick="toggleSidebar(false)" aria-label="Tutup">✕</button>
   </div>
   <div class="side-title">UTAMA</div>${sideItem("home")}
   <div class="side-title">AL-QUR'AN &amp; HAFALAN</div>${["susun","quran","iqra"].map(sideItem).join("")}
   <div class="side-title">IBADAH &amp; WAWASAN</div>${["doa","dzikir","kuis","ramadhan","kiblat","umroh","sholat","jenazah"].map(sideItem).join("")}
   <div class="side-title">SEGERA HADIR</div>${["kisah-nabi","kisah-sahabat"].map(sideItem).join("")}
   <div class="side-foot">${sideItem("support")}${sideItem("profil")}${sideItem("settings")}
-   <button class="btn gold" style="width:100%;margin-top:12px" onclick="installApp()">📱 Install Aplikasi</button>
+   <p style="font-size:12px;color:var(--muted);margin:14px 8px 8px;line-height:1.55">Pasang ke layar utama HP, langsung pakai tanpa Play Store.</p>
+   <button class="btn" style="width:100%" onclick="installApp()">📱 Install Aplikasi</button>
+   <button class="side-item" style="margin-top:10px" onclick="toggleSidebar(false);openWhatsNew()"><span class="si" style="background:#FFF3D6">✨</span><span class="grow2">Apa yang Baru<small>Versi ${APP_VERSION} Log</small></span></button>
+   <button class="btn gold" style="width:100%;margin-top:10px" onclick="showPage('profil')">Login</button>
    <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:14px">AzizSetiawan Kalam · gratis tanpa iklan</p>
   </div>`;
 }
@@ -394,40 +482,53 @@ function showPage(id){
  if(id==="profil")renderProfil();
 }
 function setTheme(t){document.body.classList.toggle("dark",t==="dark");store.set("theme",t);$("setTheme").value=t}
-function changeCity(c){city=c;store.set("city",c);syncCitySelects();loadPrayer();toast("Kota jadwal sholat: "+c)}
-function syncCitySelects(){
- const opts=Object.keys(CITIES).map(c=>`<option ${c===city?"selected":""}>${c}</option>`).join("");
- $("citySelect").innerHTML=opts;$("setCity").innerHTML=opts;
-}
+function changeCity(c){city=c;store.set("city",c);loc=null;store.set("loc",null);updateLocationLabels();loadPrayer();toast("Lokasi jadwal sholat: "+c)}
 /* ===== Jadwal sholat ===== */
 let prayerData=null;
 const FALLBACK={Fajr:"04:35",Sunrise:"05:55",Dhuhr:"11:55",Asr:"15:15",Maghrib:"18:05",Isha:"19:20",Imsak:"04:25"};
-const PRAYER_NAMES=[["Fajr","Subuh"],["Sunrise","Terbit"],["Dhuhr","Dzuhur"],["Asr","Ashar"],["Maghrib","Maghrib"],["Isha","Isya"]];
+const PRAYER_NAMES=[["Fajr","Subuh","🌌"],["Sunrise","Terbit","🌅"],["Dhuhr","Dzuhur","☀️"],["Asr","Ashar","🌤️"],["Maghrib","Maghrib","🌇"],["Isha","Isya","🌙"]];
 async function loadPrayer(){
- $("nextPrayer").textContent="Memuat jadwal "+city+"…";
- try{
-  const r=await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=Indonesia&method=20`);
-  const j=await r.json(); prayerData=j.data.timings;
- }catch(e){prayerData={...FALLBACK}}
+ $("nextPrayer").textContent="Memuat jadwal "+locationName()+"…";
+ prayerData=null;
+ if(loc&&loc.id){
+  try{
+   const d=new Date();
+   const r=await fetch(`https://api.myquran.com/v2/sholat/jadwal/${loc.id}/${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`);
+   const j=await r.json();const jd=j.data&&j.data.jadwal;
+   if(jd)prayerData={Fajr:jd.subuh,Sunrise:jd.terbit,Dhuhr:jd.dzuhur,Asr:jd.ashar,Maghrib:jd.maghrib,Isha:jd.isya,Imsak:jd.imsak,Dhuha:jd.dhuha};
+  }catch(e){}
+ }
+ if(!prayerData){
+  try{
+   const r=await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(locationName().replace(/^(Kota|Kab\.)\s+/i,""))}&country=Indonesia&method=20`);
+   const j=await r.json(); prayerData=j.data.timings;
+  }catch(e){prayerData={...FALLBACK}}
+ }
  renderPrayer();
 }
 function renderPrayer(){
  if(!prayerData)return;
  const now=new Date(),mins=now.getHours()*60+now.getMinutes();
  let nextIdx=-1;
- const list=PRAYER_NAMES.map(([k,label])=>{
+ const list=PRAYER_NAMES.map(([k,label,icon])=>{
    const t=String(prayerData[k]||"--:--").slice(0,5);const[a,b]=t.split(":").map(Number);
-   return{label,t,total:(a||0)*60+(b||0)};
+   return{label,icon,t,total:(a||0)*60+(b||0)};
  });
  for(let i=0;i<list.length;i++){if(list[i].total>mins){nextIdx=i;break}}
- $("prayerTimes").innerHTML=list.map((p,i)=>`<div class="time ${i===nextIdx?"now":""}"><small>${p.label}</small><strong>${p.t}</strong></div>`).join("");
+ $("prayerTimes").innerHTML=list.map((p,i)=>`<div class="time ${i===nextIdx?"now":""}"><span class="ti">${p.icon}</span><small>${p.label}</small><strong>${p.t}</strong></div>`).join("");
  if(nextIdx>=0){
    const diff=list[nextIdx].total-mins;
-   $("nextPrayer").textContent=`${list[nextIdx].label} pukul ${list[nextIdx].t} · ${Math.floor(diff/60)} jam ${diff%60} menit lagi · ${city}`;
+   $("nextPrayer").textContent=`${list[nextIdx].label} pukul ${list[nextIdx].t} · ${Math.floor(diff/60)} jam ${diff%60} menit lagi · ${locationName()}`;
  }else{
    const fajr=list[0];const diff=(24*60-mins)+fajr.total;
-   $("nextPrayer").textContent=`Subuh pukul ${fajr.t} besok · ${Math.floor(diff/60)} jam ${diff%60} menit lagi · ${city}`;
+   $("nextPrayer").textContent=`Subuh pukul ${fajr.t} besok · ${Math.floor(diff/60)} jam ${diff%60} menit lagi · ${locationName()}`;
  }
+}
+function renderGreeting(){
+ const hr=new Date().getHours();
+ const salam=hr<11?"Pagi":hr<15?"Siang":hr<19?"Sore":"Malam";
+ const name=store.get("name","Tamu");
+ const g=$("greeting");if(g)g.textContent=`Selamat ${salam}, ${name} >`;
 }
 function tickClock(){
  const now=new Date();
@@ -651,6 +752,12 @@ const DOA=[
  ["Orang Tua","Doa Kebaikan Dunia Akhirat","رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","Rabbanaa aatinaa fid dunyaa hasanah wa fil aakhirati hasanah wa qinaa 'adzaaban naar","Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka."],
  ["Orang Tua","Doa Mohon Ilmu Bermanfaat","اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا","Allaahumma innii as-aluka 'ilman naafi'an wa rizqan thayyiban wa 'amalan mutaqabbalan","Ya Allah, aku memohon ilmu yang bermanfaat, rezeki yang baik, dan amal yang diterima."],
  ["Pagi & Petang","Doa Memohon Kesehatan","اللَّهُمَّ عَافِنِي فِي بَدَنِي اللَّهُمَّ عَافِنِي فِي سَمْعِي اللَّهُمَّ عَافِنِي فِي بَصَرِي","Allaahumma 'aafinii fii badanii, allaahumma 'aafinii fii sam'ii, allaahumma 'aafinii fii basharii","Ya Allah, sehatkanlah badanku, pendengaranku, dan penglihatanku."],
+ ["Sholat","Doa Setelah Sholat","اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ","Allaahumma antas salaam wa minkas salaam, tabaarakta yaa dzal jalaali wal ikraam","Ya Allah, Engkau Maha Sejahtera dan dari-Mu kesejahteraan, Mahaberkah Engkau wahai Pemilik keagungan dan kemuliaan."],
+ ["Sholat","Doa Sujud Terakhir","اللَّهُمَّ إِنِّي أَعُوذُ بِرِضَاكَ مِنْ سَخَطِكَ وَبِمُعَافَاتِكَ مِنْ عُقُوبَتِكَ","Allaahumma innii a'uudzu biridhaaka min sakhathik wa bimu'aafaatika min 'uquubatik","Ya Allah, aku berlindung dengan ridha-Mu dari murka-Mu, dan dengan ampunan-Mu dari siksa-Mu."],
+ ["Hujan & Alam","Doa Turun Hujan","اللَّهُمَّ صَيِّبًا نَافِعًا","Allaahumma shayyiban naafi'an","Ya Allah, turunkanlah hujan yang bermanfaat."],
+ ["Hujan & Alam","Doa Mendengar Petir","سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ","Subhaanal ladzii yusabbihur ra'du bihamdihi wal malaa-ikatu min khiifatih","Mahasuci Allah yang petir bertasbih dengan memuji-Nya, dan para malaikat pun karena takut kepada-Nya."],
+ ["Rezeki & Ilmu","Doa Mohon Rezeki Halal","اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ","Allaahummakfinii bihalaalika 'an haraamik wa aghninii bifadhlika 'amman siwaak","Ya Allah, cukupkanlah aku dengan yang halal dari-Mu daripada yang haram, dan kayakanlah aku dengan karunia-Mu dari selain-Mu."],
+ ["Rezeki & Ilmu","Doa Dimudahkan Urusan","رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي يَفْقَهُوا قَوْلِي","Rabbisyrah lii shadrii wa yassir lii amrii wahlul 'uqdatan min lisaanii yafqahuu qaulii","Ya Tuhanku, lapangkanlah dadaku, mudahkanlah urusanku, dan lepaskanlah kekakuan lidahku agar mereka memahami perkataanku. (QS. Thaha: 25-28)"],
  ["Perjalanan","Doa Safar","اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا","Allaahu akbar, allaahu akbar, allaahu akbar, subhaanal ladzii sakhkhara lanaa haadzaa","Allah Mahabesar (3x), Mahasuci Allah yang menundukkan kendaraan ini untuk kami."],
 ];
 let doaFilter="Semua";
@@ -772,9 +879,9 @@ function renderRamadhan(){
     <h3 style="margin-top:6px">${days>0?days+" hari lagi menuju Ramadhan 1448 H":days===0?"Hari ini 1 Ramadhan 1448 H 🎉":"Ramadhan 1448 H telah berlalu"}</h3>
     <p style="font-size:12.5px;opacity:.9;margin-top:5px">Perkiraan 1 Ramadhan: ${target.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})} (menunggu penetapan pemerintah)</p>
   </div>
-  <div class="card"><h3>🕐 Imsakiyah Hari Ini · ${city}</h3>
+  <div class="card"><h3>🕐 Imsakiyah Hari Ini · ${locationName()}</h3>
     <table class="imsak">${rows.map(r=>`<tr><td>${r[0]}</td><td>${String(r[1]||"--:--").slice(0,5)}</td></tr>`).join("")}</table>
-    <p class="sub">Ganti kota di Beranda atau Pengaturan untuk jadwal kota lain.</p></div>
+    <p class="sub">Jadwal mengikuti lokasi terpilih (${locationName()}).</p><div class="btn-row"><button class="btn ghost" onclick="openLocationSearch()">📍 Ganti Lokasi</button></div></div>
   <div class="card"><h3>📖 Target Khatam Al-Qur'an</h3>
     <div class="form-grid" style="margin-top:13px">
       <div class="field"><label>Target khatam (kali)</label><input type="number" id="khatamTarget" min="1" max="10" value="${khatam.target}"></div>
@@ -812,42 +919,73 @@ function qiblaBearing(lat,lon){
  const y=Math.sin(dLon),x=Math.cos(phi)*Math.tan(kaabaLat)-Math.sin(phi)*Math.cos(dLon);
  return (Math.atan2(y,x)*180/Math.PI+360)%360;
 }
-let compassHandler=null;
+let compassHandler=null,compassBearing=null,smoothHeading=null,compassActive=false;
 function renderKiblat(){
- const c=CITIES[city],bearing=qiblaBearing(c.lat,c.lon);
+ const c=locationCoords(),bearing=qiblaBearing(c.lat,c.lon);
+ const arah=bearing>270&&bearing<360?"Barat Laut":bearing>180?"Barat Daya":bearing>90?"Tenggara":"Timur Laut";
  $("kiblatBody").innerHTML=`
   <div style="text-align:center">
-    <h3>Arah Kiblat dari ${city}</h3>
-    <p class="sub">${bearing.toFixed(1)}° dari arah Utara (searah jarum jam), menghadap ke Barat Laut</p>
+    <h3>Arah Kiblat dari ${safe(locationName())}</h3>
+    <p class="sub" style="font-size:15px"><strong>${bearing.toFixed(1)}° dari Utara</strong> (searah jarum jam), menghadap ke ${arah}</p>
     <div class="compass"><span class="n">U</span>
       <div class="needle" id="qiblaNeedle" style="transform:translateY(-100%) rotate(${bearing}deg)"><span class="kaaba">🕋</span></div>
       <div class="hub"></div></div>
     <p class="sub" id="compassNote">Jarum emas menunjuk arah Ka'bah. Hadapkan HP-mu ke Utara, lalu putar badan mengikuti jarum.</p>
-    <div class="btn-row"><button class="btn" onclick="enableCompass(${bearing})">🧭 Aktifkan Kompas HP</button></div>
-    <div class="field" style="margin-top:16px;text-align:left"><label>Ganti kota</label>
-      <select onchange="changeCity(this.value);renderKiblat()">${Object.keys(CITIES).map(x=>`<option ${x===city?"selected":""}>${x}</option>`).join("")}</select></div>
+    <p class="sub" id="headingStatus" style="font-weight:800"></p>
+    <div class="btn-row"><button class="btn" onclick="enableCompass(${bearing})">🧭 Aktifkan Kompas HP</button>
+    <button class="btn ghost" onclick="openCalibration()">🔄 Kalibrasi Kompas</button></div>
+    <div class="btn-row"><button class="btn ghost" onclick="openLocationSearch()">📍 Ganti Lokasi (${safe(locationName())})</button>
+    <button class="btn gold" onclick="useGPS()">🎯 Pakai Lokasi Saya (GPS)</button></div>
   </div>`;
 }
+function norm360(x){return ((x%360)+360)%360}
+function smoothAngle(prev,next,factor){
+ if(prev===null)return next;
+ let diff=norm360(next-prev+180)-180; // -180..180, jalur terpendek
+ return norm360(prev+diff*factor);
+}
+function openCalibration(){
+ openModal(modalHead("Kalibrasi Kompas")+`<div class="modal-body" style="text-align:center">
+  <div style="font-size:64px">♾️</div>
+  <p class="sub" style="font-size:14px">Gerakkan HP-mu membentuk <strong>angka 8</strong> beberapa kali, jauhkan dari magnet, casing bermagnet, dan benda logam. Lalu letakkan HP mendatar dan putar perlahan.</p>
+  <p class="sub" style="margin-top:10px">Derajat kiblat dari ${safe(locationName())} tetap tampil di halaman Arah Kiblat walau kompas belum aktif — jarum statis dihitung dari arah Utara.</p>
+  <div class="btn-row"><button class="btn" onclick="closeModal()">Selesai, Barakallahu Fiik</button></div></div>`);
+}
 async function enableCompass(bearing){
- const note=$("compassNote");
+ compassBearing=bearing;
+ const note=$("compassNote"),status=$("headingStatus");
+ const setStatus=s=>{const el=$("headingStatus");if(el)el.textContent=s};
  try{
   if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){
     const p=await DeviceOrientationEvent.requestPermission();
-    if(p!=="granted"){note.textContent="Izin kompas ditolak. Gunakan jarum statis di atas dengan menghadap Utara.";return}
+    if(p!=="granted"){setStatus("Izin kompas ditolak — jarum statis dari Utara, derajat tetap akurat.");if(note)note.textContent="Hadapkan HP ke Utara (lihat peta/aplikasi kompas), lalu putar badan mengikuti jarum emas.";return}
   }
-  if(compassHandler)window.removeEventListener("deviceorientationabsolute",compassHandler);
+  if(compassHandler){
+    window.removeEventListener("deviceorientationabsolute",compassHandler);
+    window.removeEventListener("deviceorientation",compassHandler);
+  }
+  smoothHeading=null;compassActive=false;
+  let gotAbsolute=false;
   compassHandler=e=>{
-    let heading=e.webkitCompassHeading;
-    if(heading===undefined&&e.alpha!==null)heading=360-e.alpha;
-    if(heading===undefined)return;
+    let heading=null;
+    if(typeof e.webkitCompassHeading==="number"&&!isNaN(e.webkitCompassHeading))heading=e.webkitCompassHeading; // iOS: 0=Utara, searah jarum jam
+    else if(e.absolute&&e.alpha!==null&&e.alpha!==undefined){heading=norm360(360-e.alpha);gotAbsolute=true}
+    else if(!gotAbsolute&&e.alpha!==null&&e.alpha!==undefined)heading=norm360(360-e.alpha); // fallback relatif
+    if(heading===null||isNaN(heading))return;
+    compassActive=true;
+    smoothHeading=smoothAngle(smoothHeading,heading,0.18);
     const needle=$("qiblaNeedle");if(!needle)return;
-    needle.style.transform=`translateY(-100%) rotate(${bearing-heading}deg)`;
-    note.textContent="Kompas aktif. Putar HP-mu sampai jarum emas lurus ke atas, itulah arah kiblat.";
+    needle.style.transform=`translateY(-100%) rotate(${compassBearing-smoothHeading}deg)`;
+    setStatus(`Kompas aktif · HP menghadap ${Math.round(smoothHeading)}° · kiblat ${compassBearing.toFixed(1)}° dari Utara`);
+    const n=$("compassNote");if(n)n.textContent="Putar HP-mu sampai jarum emas lurus ke atas, itulah arah kiblat. Bila jarum meleset, tekan Kalibrasi Kompas.";
   };
   window.addEventListener("deviceorientationabsolute",compassHandler);
   window.addEventListener("deviceorientation",compassHandler);
-  note.textContent="Kompas diaktifkan. Putar HP-mu perlahan…";
- }catch(err){note.textContent="Kompas tidak tersedia di perangkat ini. Gunakan jarum statis di atas dengan menghadap Utara."}
+  setStatus("Kompas diaktifkan, putar HP-mu perlahan…");
+  setTimeout(()=>{if(!compassActive)setStatus("Sensor kompas tidak merespons — jarum statis dari Utara, derajat tetap akurat. Coba Kalibrasi Kompas.")},3500);
+ }catch(err){
+  setStatus("Kompas tidak tersedia di perangkat ini — jarum statis dari Utara, derajat tetap akurat.");
+ }
 }
 /* ===== Umroh ===== */
 let thawaf=0,sai=0;
@@ -914,11 +1052,11 @@ function renderProfil(){
  $("profilNameView").textContent=name;$("profilName").value=name==="Hamba Allah"?"":name;
  $("profilAvatar").textContent=name.trim()?name.trim()[0].toUpperCase():"🕌";
  const susunTotal=Object.keys(localStorage).filter(k=>k.startsWith("azk_susun_")).length;
- $("profilProgress").textContent=susunTotal?`Progres Susun Kalam tersimpan di ${susunTotal} surah · kota ${city}`:`Kota jadwal sholat: ${city}`;
+ $("profilProgress").textContent=susunTotal?`Progres Susun Kalam tersimpan di ${susunTotal} surah · lokasi ${locationName()}`:`Lokasi jadwal sholat: ${locationName()}`;
 }
 function saveProfil(){
  const name=$("profilName").value.trim()||"Hamba Allah";
- store.set("name",name);renderSidebar();renderProfil();toast("Profil tersimpan 👤");
+ store.set("name",name);renderSidebar();renderProfil();renderGreeting();toast("Profil tersimpan 👤");
 }
 async function shareApp(){
  const data={title:"AzizSetiawan Kalam",text:"Belajar Al-Qur'an, hadits, dan dzikir gratis tanpa iklan di AzizSetiawan Kalam",url:location.href};
@@ -931,12 +1069,142 @@ async function installApp(){
  if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null}
  else toast("Di Chrome: menu ⋮ lalu 'Tambahkan ke layar utama' / 'Instal aplikasi'.");
 }
+
+/* ===== Modal, Apa yang Baru, Kalender Hijriyah, Kemenag ===== */
+function openModal(html){$("modalBox").innerHTML=html;$("modalBg").classList.add("show")}
+function closeModal(){$("modalBg").classList.remove("show")}
+function modalHead(title,ver){return `<div class="modal-head"><h3>${title}</h3>${ver?`<span class="ver">Versi ${ver}</span>`:""}<button class="x" onclick="closeModal()" aria-label="Tutup">✕</button></div>`}
+function openWhatsNew(){
+ openModal(modalHead("Apa yang Baru?",APP_VERSION)+`<div class="modal-body">
+  <p class="sub">Assalamu'alaikum! Pembaruan AzizSetiawan Kalam kali ini:</p>
+  <ul>
+   <li>📍 <strong>Lokasi Seluruh Indonesia</strong> — cari semua kota/kabupaten untuk jadwal sholat &amp; kiblat, plus tombol GPS "Pakai lokasi saya".</li>
+   <li>🧭 <strong>Arah Kiblat</strong> — derajat persis dari lokasimu, kompas HP.</li>
+   <li>🕌 <strong>Panduan Sholat &amp; Jenazah</strong> — wajib, sunnah, insidental, sampai menguburkan.</li>
+   <li>🌙 Tab <strong>Doa Bulan Rajab</strong> dan Kalender Hijriyah di beranda.</li>
+  </ul>
+  <div class="btn-row"><button class="btn" onclick="closeModal()">Mengerti, Barakallahu Fiik</button></div>
+ </div>`);
+ store.set("whatsnew_seen",APP_VERSION);
+}
+function hijriParts(d){
+ try{const parts=new Intl.DateTimeFormat("en-u-ca-islamic",{day:"numeric",month:"numeric",year:"numeric"}).formatToParts(d);
+  const g=t=>Number(parts.find(p=>p.type===t).value);return{day:g("day"),month:g("month"),year:g("year")}}catch(e){return null}
+}
+function openHijriCalendar(){
+ const today=new Date();const hp=hijriParts(today);
+ let body="";
+ if(hp){
+  const first=new Date(today);first.setDate(first.getDate()-(hp.day-1));
+  const monthName=new Intl.DateTimeFormat("id-ID-u-ca-islamic",{month:"long",year:"numeric"}).format(today);
+  const startDow=(first.getDay()+6)%7; // Senin=0
+  let cells=["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map(d=>`<div class="hd">${d}</div>`).join("");
+  for(let i=0;i<startDow;i++)cells+="<div></div>";
+  for(let d=1;d<=30;d++){
+    const dt=new Date(first);dt.setDate(first.getDate()+d-1);
+    const p=hijriParts(dt);if(!p||p.month!==hp.month)break;
+    cells+=`<div class="day ${d===hp.day?"today":""}">${d}</div>`;
+  }
+  body=`<p class="sub" style="text-align:center;font-weight:800;font-size:14px">${monthName}</p><div class="hijri-grid">${cells}</div>
+   <p class="sub" style="margin-top:12px">Hari ini: ${new Intl.DateTimeFormat("id-ID-u-ca-islamic",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(today)} · ${today.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}</p>`;
+ }else body='<p class="sub">Kalender Hijriyah tidak tersedia di browser ini.</p>';
+ openModal(modalHead("Kalender Hijriyah")+`<div class="modal-body">${body}
+  <div class="btn-row"><button class="btn" onclick="closeModal()">Tutup</button></div></div>`);
+}
+function openKemenagInfo(){
+ openModal(modalHead("Metode Kemenag RI")+`<div class="modal-body">
+  <p class="sub">Jadwal sholat dihitung mengikuti kriteria Kementerian Agama Republik Indonesia: sudut Subuh 20°, Isya 18°, dan ihtiyath (pengaman) 2 menit. Data kota/kabupaten seluruh Indonesia bersumber dari MyQuran; bila tidak terjangkau, dipakai perhitungan Aladhan metode Kemenag.</p>
+  <p class="sub" style="margin-top:10px">Lokasi terpilih saat ini: <strong>${safe(locationName())}</strong></p>
+  <div class="btn-row"><button class="btn ghost" onclick="openLocationSearch()">📍 Ganti Lokasi</button>
+  <button class="btn" onclick="closeModal()">Mengerti</button></div></div>`);
+}
+function switchAyatTab(t){
+ $("tabAyat").classList.toggle("active",t==="ayat");
+ $("tabRajab").classList.toggle("active",t==="rajab");
+ $("ayatTabBody").style.display=t==="ayat"?"block":"none";
+ $("rajabTabBody").style.display=t==="rajab"?"block":"none";
+}
+/* ===== Lokasi seluruh Indonesia (MyQuran + GPS) ===== */
+let locSearchTimer=null,locResults=[];
+function openLocationSearch(){
+ openModal(modalHead("Pilih Lokasi")+`<div class="modal-body">
+  <p class="sub">Cari kota/kabupaten di seluruh Indonesia untuk jadwal sholat dan arah kiblat. Lokasi saat ini: <strong>${safe(locationName())}</strong></p>
+  <input class="search" id="locSearchInput" style="margin-top:14px" placeholder="Ketik nama kota/kabupaten… mis. Pekalongan" oninput="searchLocation(this.value)" autocomplete="off">
+  <div class="btn-row"><button class="btn gold" onclick="useGPS()">🎯 Pakai Lokasi Saya (GPS)</button></div>
+  <div id="locResults"><p class="sub" style="margin-top:14px">Ketik minimal 3 huruf, contoh: jakarta, bandung, kab. bogor, makassar.</p></div>
+ </div>`);
+ setTimeout(()=>{const i=$("locSearchInput");if(i)i.focus()},60);
+}
+function searchLocation(q){
+ clearTimeout(locSearchTimer);
+ const box=$("locResults");if(!box)return;
+ q=q.trim();
+ if(q.length<3){box.innerHTML='<p class="sub" style="margin-top:14px">Ketik minimal 3 huruf.</p>';return}
+ box.innerHTML='<p class="sub" style="margin-top:14px">Mencari lokasi…</p>';
+ locSearchTimer=setTimeout(async()=>{
+  try{
+   const r=await fetch("https://api.myquran.com/v2/sholat/kota/cari/"+encodeURIComponent(q));
+   const j=await r.json();locResults=(j&&j.data)||[];
+   const b=$("locResults");if(!b)return;
+   b.innerHTML=locResults.length?locResults.slice(0,30).map((x,i)=>
+     `<button class="loc-result" onclick="chooseLocation(${i})"><span>📍 ${safe(titleCase(x.lokasi))}</span><small>Pilih</small></button>`).join("")
+    :'<p class="sub" style="margin-top:14px">Tidak ditemukan. Coba nama kota/kabupaten lain.</p>';
+  }catch(e){const b=$("locResults");if(b)b.innerHTML='<p class="sub" style="margin-top:14px">Gagal mencari (periksa internet), coba lagi ya.</p>'}
+ },350);
+}
+async function geocodeLocation(name){
+ try{
+  const clean=name.replace(/^(KOTA|KAB\.)\s+/i,"");
+  const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(clean)+"&count=5&language=id&format=json");
+  const j=await r.json();const res=(j&&j.results)||[];
+  const idn=res.find(x=>x.country_code==="ID")||res[0];
+  return idn?{lat:idn.latitude,lon:idn.longitude}:null;
+ }catch(e){return null}
+}
+async function chooseLocation(i,coords){
+ const x=locResults[i];if(!x)return;
+ loc={id:x.id,lokasi:x.lokasi,lat:coords?coords.lat:null,lon:coords?coords.lon:null};
+ store.set("loc",loc);
+ closeModal();updateLocationLabels();loadPrayer();
+ if($("kiblat").classList.contains("active"))renderKiblat();
+ if($("ramadhan").classList.contains("active"))renderRamadhan();
+ toast("Lokasi: "+titleCase(x.lokasi)+" 📍");
+ if(!coords){const g=await geocodeLocation(x.lokasi);if(g&&loc&&loc.id===x.id){loc.lat=g.lat;loc.lon=g.lon;store.set("loc",loc);updateLocationLabels();if($("kiblat").classList.contains("active"))renderKiblat()}}
+}
+function useGPS(){
+ if(!navigator.geolocation){toast("GPS tidak tersedia di perangkat ini, cari lokasi manual ya.");return}
+ toast("Mencari lokasimu… 🎯");
+ navigator.geolocation.getCurrentPosition(async pos=>{
+  const lat=pos.coords.latitude,lon=pos.coords.longitude;
+  try{
+   const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=id`);
+   const j=await r.json();const a=j.address||{};
+   const raw=a.city||a.town||a.county||a.state_district||a.village||"";
+   const keyword=raw.replace(/^(Kota|Kabupaten)\s+/i,"").trim();
+   if(!keyword)throw new Error("no city");
+   const r2=await fetch("https://api.myquran.com/v2/sholat/kota/cari/"+encodeURIComponent(keyword));
+   const j2=await r2.json();locResults=(j2&&j2.data)||[];
+   if(!locResults.length)throw new Error("not found");
+   const kw=keyword.toLowerCase();
+   let idx=locResults.findIndex(x=>x.lokasi.toLowerCase().includes(kw));
+   if(idx<0)idx=0;
+   chooseLocation(idx,{lat,lon});
+  }catch(e){
+   // tetap simpan koordinat GPS untuk kiblat persis
+   loc={id:loc?loc.id:null,lokasi:loc?loc.lokasi:city,lat,lon};store.set("loc",loc);
+   updateLocationLabels();loadPrayer();
+   if($("kiblat").classList.contains("active"))renderKiblat();
+   toast("Kota tidak terdeteksi otomatis, koordinat GPS dipakai untuk kiblat. Cari kota manual untuk jadwal persis.");
+  }
+ },()=>toast("Izin lokasi ditolak. Cari kota/kabupaten manual saja ya."),{timeout:12000});
+}
 /* ===== Init ===== */
 function init(){
  setTheme(store.get("theme","light"));
- syncCitySelects();renderMenuGrid();renderSidebar();
+ renderMenuGrid();renderSidebar();renderGreeting();updateLocationLabels();
  renderIqra();renderDoa();renderDzikir();startKuis();renderUmroh();renderSholat();renderJenazah();
  tickClock();setInterval(tickClock,1000);loadPrayer();
+ if(store.get("whatsnew_seen","")!==APP_VERSION)setTimeout(openWhatsNew,500);
  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 init();
