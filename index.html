@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B5C4B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AzizSetiawan Kalam">
+<title>AzizSetiawan Kalam — Susun Urutan Kata Ayat</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#FBF6EC;--surface:#FFFDF7;--card:#FFFFFF;--text:#2B2118;--muted:#7A6A58;--line:#EFE3CC;--green:#0B5C4B;--green2:#0E7A63;--mint:#CDEEDD;--gold:#F2B705;--shadow:0 10px 28px rgba(90,64,20,.10)}
+body.dark{--bg:#101613;--surface:#18211C;--card:#1C2821;--text:#F2EBDD;--muted:#A9B3A4;--line:#2B3A31;--mint:#173B30;--shadow:0 10px 28px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;color:var(--text);padding-bottom:40px}
+button,input,select{font:inherit}button{cursor:pointer;border:0;background:none;color:inherit}
+header{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header h1{font-size:15px;letter-spacing:1.6px;font-weight:900;color:var(--green)}
+body.dark header h1{color:#7FD8BE}
+.icon-btn{width:42px;height:42px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:19px;display:grid;place-items:center;box-shadow:var(--shadow)}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(140deg,var(--green),var(--green2));color:#fff;display:grid;place-items:center;font-size:21px;box-shadow:var(--shadow)}
+.app{max-width:860px;margin:auto;padding:16px}
+.page{display:none}.page.active{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.banner{background:var(--mint);border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:flex;gap:13px;align-items:flex-start;box-shadow:var(--shadow)}
+.banner .bi{font-size:26px}.banner strong{color:var(--green)}body.dark .banner strong{color:#7FD8BE}
+.banner p{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
+.prayer{margin-top:15px;background:linear-gradient(150deg,#083F33,var(--green) 60%,var(--green2));color:#fff;border-radius:24px;padding:20px;box-shadow:0 18px 38px rgba(11,92,75,.35)}
+.prayer .dates{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;opacity:.92}
+.prayer .clock{font-size:clamp(34px,8vw,46px);font-weight:900;letter-spacing:-1px;margin:8px 0 2px}
+.prayer .next{font-size:13.5px;color:#FFE9A8;font-weight:700}
+.prayer select{margin-top:12px;padding:9px 12px;border-radius:12px;border:1px solid #ffffff55;background:#ffffff1c;color:#fff;font-weight:700}
+.prayer select option{color:#2B2118}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}
+.time{background:#ffffff17;border:1px solid #ffffff2b;border-radius:16px;padding:11px 8px;text-align:center}
+.time small{display:block;font-size:11px;opacity:.85}.time strong{display:block;font-size:16px;margin-top:4px}
+.time.now{background:var(--gold);color:#3A2B00;border-color:var(--gold)}
+.section-head{margin:24px 2px 12px}.section-head h2{font-size:19px;letter-spacing:-.3px}.section-head p{font-size:12.5px;color:var(--muted);margin-top:4px}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.menu-item{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 6px 13px;display:flex;flex-direction:column;align-items:center;gap:9px;font-size:12px;font-weight:750;text-align:center;box-shadow:var(--shadow);transition:transform .15s}
+.menu-item:active{transform:scale(.96)}
+.menu-item .mi{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;font-size:25px}
+.menu-item.disabled{opacity:.5}
+.badge{position:absolute;top:8px;right:8px;background:var(--gold);color:#3A2B00;font-size:8.5px;font-weight:900;padding:3px 7px;border-radius:99px;letter-spacing:.5px}
+.badge.soon{background:var(--line);color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:19px;box-shadow:var(--shadow);margin-top:15px}
+.card h3{font-size:15.5px}.sub{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.55}
+.arab{font-size:24px;line-height:2;text-align:right;direction:rtl;font-family:"Traditional Arabic","Amiri",serif;margin:12px 0}
+.arab.center{text-align:center}
+.latin{font-size:13px;color:var(--green2);font-style:italic;line-height:1.6}
+body.dark .latin{color:#7FD8BE}
+.arti{font-size:13.5px;color:var(--muted);line-height:1.65;margin-top:6px}
+.btn{padding:12px 17px;border-radius:14px;background:var(--green);color:#fff;font-weight:800;font-size:13.5px;box-shadow:0 8px 18px rgba(11,92,75,.28)}
+.btn.gold{background:var(--gold);color:#3A2B00;box-shadow:0 8px 18px rgba(242,183,5,.35)}
+.btn.ghost{background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn-row .btn{flex:1}
+.search{width:100%;padding:13px 15px;border-radius:15px;border:1px solid var(--line);background:var(--card);color:var(--text);outline:none;box-shadow:var(--shadow)}
+.search:focus{border-color:var(--green2)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
+.chip{padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:750}
+.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.list{display:grid;gap:9px;margin-top:6px}
+.row{display:flex;align-items:center;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:13px 15px;text-align:left;width:100%;box-shadow:var(--shadow)}
+.row .num{width:40px;height:40px;flex-shrink:0;border-radius:13px;background:var(--mint);color:var(--green);display:grid;place-items:center;font-weight:900;font-size:13px}
+body.dark .row .num{color:#7FD8BE}
+.row .grow{flex:1;min-width:0}.row strong{display:block;font-size:14.5px}.row small{color:var(--muted);font-size:11.5px}
+.row .arr{font-size:22px;color:var(--green2)}
+.empty{text-align:center;color:var(--muted);padding:30px 12px;font-size:13.5px}
+.ayah{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:17px;margin-top:11px;box-shadow:var(--shadow)}
+.ayah-head{display:flex;justify-content:space-between;align-items:center}
+.ayah-no{background:var(--mint);color:var(--green);font-weight:900;font-size:12px;padding:5px 11px;border-radius:99px}
+body.dark .ayah-no{color:#7FD8BE}
+.mini-btn{padding:7px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:12px;font-weight:750}
+.tiles{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0;min-height:52px}
+.tile{padding:11px 16px;border-radius:14px;background:var(--mint);border:1.5px solid var(--green2);font-size:20px;font-family:"Traditional Arabic","Amiri",serif;direction:rtl}
+.tile.used{opacity:.25;pointer-events:none}
+.answer-zone{min-height:64px;border:2px dashed var(--line);border-radius:17px;padding:11px;display:flex;flex-wrap:wrap;gap:9px;direction:rtl;background:var(--surface)}
+.progress{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--green2),var(--gold));border-radius:99px;transition:width .35s}
+.scorebar{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--green)}
+body.dark .scorebar{color:#7FD8BE}
+.feedback{margin-top:13px;padding:13px 15px;border-radius:15px;font-size:13.5px;font-weight:700;display:none}
+.feedback.ok{display:block;background:var(--mint);color:var(--green)}
+.feedback.bad{display:block;background:#FDE3E3;color:#9B2C2C}
+body.dark .feedback.ok{color:#7FD8BE}body.dark .feedback.bad{background:#3D2222;color:#F5B5B5}
+.hijaiyah{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.huruf{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 4px;text-align:center;box-shadow:var(--shadow)}
+.huruf .h{font-size:32px;font-family:"Traditional Arabic","Amiri",serif}
+.huruf small{display:block;color:var(--muted);font-size:11px;margin-top:5px;font-weight:700}
+.big-huruf{text-align:center;font-size:96px;font-family:"Traditional Arabic","Amiri",serif;color:var(--green);line-height:1.5}
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px 17px;margin-top:10px;box-shadow:var(--shadow)}
+details.acc summary{padding:14px 0;font-weight:800;font-size:14.5px;cursor:pointer;list-style:none}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc .acc-body{padding:0 0 16px;font-size:13.5px;color:var(--muted);line-height:1.7}
+.tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.tab{flex:1;padding:11px 6px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:12.5px}
+.tab.active{background:var(--green);color:#fff}
+.tasbih{text-align:center;padding:8px 0}
+.tasbih .count{font-size:76px;font-weight:900;color:var(--green);letter-spacing:-2px}
+body.dark .tasbih .count{color:#7FD8BE}
+.tasbih .tap{width:150px;height:150px;border-radius:50%;margin:16px auto 6px;display:grid;place-items:center;font-size:40px;background:radial-gradient(circle at 32% 28%,#149B7D,var(--green));color:#fff;box-shadow:0 18px 36px rgba(11,92,75,.4);transition:transform .1s}
+.tasbih .tap:active{transform:scale(.94)}
+.dzikir-item{border-top:1px solid var(--line);padding:16px 0}
+.dzikir-item:first-of-type{border-top:0}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:15px;padding:14px 16px;margin-top:10px;font-size:14px;font-weight:650;box-shadow:var(--shadow)}
+.opt.correct{border-color:var(--green2);background:var(--mint)}
+.opt.wrong{border-color:#D66;background:#FDE3E3}
+body.dark .opt.wrong{background:#3D2222}
+.check-row{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:14px;font-weight:650;cursor:pointer}
+.check-row input{width:21px;height:21px;accent-color:var(--green)}
+.field label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:7px}
+.field input,.field select{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);outline:none}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}.hijaiyah{grid-template-columns:repeat(4,1fr)}}
+.compass{width:230px;height:230px;margin:18px auto;border-radius:50%;border:3px solid var(--line);background:var(--surface);position:relative;box-shadow:var(--shadow)}
+.compass .n{position:absolute;top:9px;left:50%;transform:translateX(-50%);font-weight:900;color:#C0392B}
+.compass .needle{position:absolute;left:50%;top:50%;width:6px;height:96px;margin-left:-3px;transform-origin:50% 100%;transform:translateY(-100%) rotate(0deg)}
+.compass .needle:before{content:"";position:absolute;inset:0;background:linear-gradient(var(--gold),var(--green));border-radius:99px}
+.compass .kaaba{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-size:24px}
+.compass .hub{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--green);border:3px solid var(--gold)}
+.sidebar{position:fixed;z-index:60;top:0;left:0;bottom:0;width:min(320px,86vw);background:var(--surface);border-right:1px solid var(--line);transform:translateX(-105%);transition:transform .3s ease;overflow-y:auto;padding:18px 14px calc(18px + env(safe-area-inset-bottom))}
+.sidebar.open{transform:none;box-shadow:0 0 60px rgba(0,0,0,.3)}
+.overlay{position:fixed;inset:0;z-index:55;background:rgba(20,14,4,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+.overlay.show{opacity:1;pointer-events:auto}
+.side-title{font-size:11px;letter-spacing:1.6px;font-weight:900;color:var(--muted);margin:20px 8px 8px}
+.side-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 12px;border-radius:14px;font-size:14px;font-weight:700}
+.side-item:hover,.side-item.active{background:var(--mint)}
+.side-item .si{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex-shrink:0}
+.side-item.disabled{opacity:.45}
+.side-foot{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}
+.toast{position:fixed;z-index:80;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#20302A;color:#fff;padding:12px 18px;border-radius:14px;font-size:13px;transition:.25s;max-width:90%;text-align:center;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.back-btn{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:13.5px;color:var(--green);padding:6px 2px}
+body.dark .back-btn{color:#7FD8BE}
+.page-title{margin:8px 2px 14px}.page-title h2{font-size:23px;letter-spacing:-.4px}.page-title p{color:var(--muted);font-size:13px;margin-top:5px;line-height:1.55}
+table.imsak{width:100%;border-collapse:collapse;font-size:13.5px}
+table.imsak td{padding:10px 6px;border-bottom:1px solid var(--line)}
+table.imsak td:last-child{text-align:right;font-weight:800}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 10px 6px}
+</style>
+</head>
+<body>
+<header>
+  <button class="icon-btn" onclick="toggleSidebar(true)" aria-label="Menu">☰</button>
+  <h1>AZIZSETIAWAN KALAM</h1>
+  <div class="logo">🕌</div>
+</header>
+<div class="overlay" id="overlay" onclick="toggleSidebar(false)"></div>
+<aside class="sidebar" id="sidebar"></aside>
+<main class="app">
+<!-- ===== BERANDA ===== -->
+<section id="home" class="page active">
+  <div class="banner"><div class="bi">🤲</div><div><strong>Jazakumullahu Khairan</strong>
+    <p>Alhamdulillah, aplikasi ini gratis tanpa iklan dan tanpa langganan. Semoga bermanfaat untuk belajar Al-Qur'an, hadits, dan berdzikir setiap hari.</p></div></div>
+
+  <div class="prayer">
+    <div class="dates"><span id="hijriDate">Memuat tanggal Hijriyah…</span><span id="masehiDate"></span></div>
+    <div class="clock" id="liveClock">--:--:--</div>
+    <div class="next" id="nextPrayer">Memuat jadwal sholat…</div>
+    <select id="citySelect" onchange="changeCity(this.value)" aria-label="Pilih kota"></select>
+    <div class="times" id="prayerTimes"></div>
+  </div>
+
+  <div class="section-head"><h2>Menu Ibadah &amp; Belajar</h2><p>Pilih fitur untuk mulai belajar Al-Qur'an, hadits, atau berdzikir.</p></div>
+  <div class="menu-grid" id="menuGrid"></div>
+
+  <div class="card">
+    <h3>🌿 Ayat Hari Ini</h3>
+    <div class="arab center">فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ</div>
+    <p class="arti" style="text-align:center">“Maka ingatlah kepada-Ku, niscaya Aku ingat kepadamu. Bersyukurlah kepada-Ku, dan janganlah kamu ingkar kepada-Ku.”</p>
+    <p class="sub" style="text-align:center;font-weight:800">QS. Al-Baqarah : Ayat 152</p>
+    <div class="btn-row">
+      <button class="btn ghost" onclick="copyText('فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ — QS. Al-Baqarah: 152')">📋 Salin Ayat</button>
+      <button class="btn" onclick="openSurah(2)">📖 Buka Al-Qur'an</button>
+    </div>
+  </div>
+
+  <div class="card" style="text-align:center">
+    <div style="font-size:38px">📱</div>
+    <h3 style="margin-top:8px">Install Aplikasi</h3>
+    <p class="sub">Pasang AzizSetiawan Kalam di layar utama HP-mu, buka tampil penuh dan bisa dipakai offline.</p>
+    <div class="btn-row"><button class="btn gold" onclick="installApp()">Pasang Sekarang</button></div>
+  </div>
+  
+</section>
+
+<!-- ===== SUSUN KALAM ===== -->
+<section id="susun" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Beranda</button>
+  <div class="page-title"><h2>🧩 Susun Kalam</h2><p>Susun urutan kata ayat Al-Qur'an. Pilih surah, lalu ketuk kepingan kata sesuai urutan ayatnya.</p></div>
+  <div id="susunListWrap">
+    <input class="search" id="susunSearch" placeholder="Cari nama surah…" oninput="renderSurahList('susun')">
+    <div class="chips" id="susunChips"></div>
+    <div class="list" id="susunList"></div>
+  </div>
+  <div id="susunGame" style="display:none"></div>
+</section>
+
+<!-- ===== AL-QUR'AN ===== -->
+<section id="quran" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Beranda</button>
+  <div class="page-title"><h2>📖 Al-Qur'an</h2><p>Baca 114 surah lengkap dengan terjemahan Bahasa Indonesia.</p></div>
+  <div id="quranListWrap">
+    <input class="search" id="quranSearch" placeholder="Cari nama surah…" oninput="renderSurahList('quran')">
+    <div class="chips" id="quranChips"></div>
+    <div class="list" id="quranList"></div>
+  </div>
+  <div id="quranRead" style="display:none"></div>
+</section>
+
+<!-- ===== IQRA & TAJWID ===== -->
+<section id="iqra" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Beranda</button>
+  <div class="page-title"><h2>🔤 Iqra &amp; Tajwid</h2><p>Kenali 28 huruf hijaiyah, tahapan jilid Iqra, dan tajwid dasar.</p></div>
+  <div class="card" id="hurufDetail" style="text-align:center"></div>
+  <div class="section-head"><h2>Huruf Hijaiyah</h2><p>Ketuk huruf untuk melihatnya lebih besar.</p></div>
+  <div class="hijaiyah" id="hijaiyahGrid"></div>
+  <div class="section-head"><h2>Tahapan Iqra Jilid 1–6</h2></div>
+  <div id="iqraJilid"></div>
+  <div class="section-head"><h2>Tajwid Dasar</h2></div>
+  <div id="tajwidList"></div>
+  <div class="section-head"><h2>Kuis Huruf</h2><p>Tebak nama huruf yang ditampilkan.</p></div>
+  <div class="card" id="hurufQuiz"></div>
+</section>
+
+<!-- ===== DOA ===== -->
+<section id="doa" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Beranda</button>
+  <div class="page-title"><h2>🤲 Doa-Doa</h2><p>Kumpulan doa harian dengan Arab, latin, dan artinya.</p></div>
+  <input class="search" id="doaSearch" placeholder="Cari doa…" oninput="renderDoa()">
+  <div class="chips" id="doaChips"></div>
+  <div id="doaList"></div>
+</section>
+
+<!-- ===== DZIKIR ===== -->
+<section id="dzikir" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Beranda</button>
+  <div class="page-title"><h2>📿 Dzikir &amp; Wirid</h2><p>Dzikir pagi, petang, setelah sholat, dan tasbih digital.</p></div>
+  <div class="tabs" id="dzikirTabs"></div>
+  <div id="dzikirBody"></div>
+</section>
+
+<!-- ===== KUIS HADITS ===== -->
+<section id="kuis" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Beranda</button>
+  <div class="page-title"><h2>🏆 Kuis Hadits</h2><p>Uji pengetahuanmu tentang hadits-hadits terkenal.</p></div>
+  <div class="card" id="kuisBody"></div>
+</section>
+
+<!-- ===== RAMADHAN ===== -->
+<section id="ramadhan" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Beranda</button>
+  <div class="page-title"><h2>🌙 Ramadhan</h2><p>Hitung mundur, imsakiyah hari ini, target khatam, dan ceklist amalan.</p></div>
+  <div id="ramadhanBody"></div>
+</section>
+
+<!-- ===== KIBLAT ===== -->
+<section id="kiblat" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Beranda</button>
+  <div class="page-title"><h2>🧭 Arah Kiblat</h2><p>Arah Ka'bah dari kota yang kamu pilih.</p></div>
+  <div class="card" id="kiblatBody"></div>
+</section>
+
+<!-- ===== UMROH ===== -->
+<section id="umroh" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Beranda</button>
+  <div class="page-title"><h2>🕋 Panduan Umroh</h2><p>Langkah-langkah umroh dan penghitung thawaf &amp; sa'i.</p></div>
+  <div id="umrohBody"></div>
+</section>
+
+<!-- ===== SHOLAT ===== -->
+<section id="sholat" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Beranda</button>
+  <div class="page-title"><h2>🕌 Panduan Sholat</h2><p>Sholat wajib, sunnah, insidental, dan urutan gerakan beserta bacaannya.</p></div>
+  <div class="tabs" id="sholatTabs"></div>
+  <div id="sholatBody"></div>
+</section>
+
+<!-- ===== JENAZAH ===== -->
+<section id="jenazah" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Beranda</button>
+  <div class="page-title"><h2>🌿 Panduan Jenazah</h2><p>Tata cara mengurus jenazah: memandikan, mengkafani, menyolatkan, menguburkan.</p></div>
+  <div id="jenazahBody"></div>
+</section>
+
+<!-- ===== SUPPORT ===== -->
+<section id="support" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Beranda</button>
+  <div class="page-title"><h2>💛 Support</h2><p>Dukung AzizSetiawan Kalam agar terus gratis dan bermanfaat.</p></div>
+  <div class="card" style="text-align:center">
+    <div style="font-size:44px">🤲</div>
+    <h3 style="margin-top:8px">Jazakumullahu Khairan</h3>
+    <p class="sub">Cara paling mudah mendukung: bagikan aplikasi ini ke keluarga dan teman, dan doakan agar terus bermanfaat. Semoga menjadi amal jariyah.</p>
+    <div class="btn-row">
+      <button class="btn gold" onclick="shareApp()">📤 Bagikan Aplikasi</button>
+      <button class="btn ghost" onclick="copyText(location.href)">📋 Salin Tautan</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROFIL ===== -->
+<section id="profil" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Beranda</button>
+  <div class="page-title"><h2>👤 Profil</h2><p>Nama tampilan tersimpan di perangkat ini, tanpa perlu login.</p></div>
+  <div class="card">
+    <div style="text-align:center"><div class="logo" style="width:72px;height:72px;border-radius:24px;font-size:34px;margin:auto" id="profilAvatar">🕌</div>
+    <h3 style="margin-top:12px" id="profilNameView">Hamba Allah</h3>
+    <p class="sub" id="profilProgress"></p></div>
+    <div class="field" style="margin-top:18px"><label>Nama tampilan</label><input id="profilName" placeholder="Contoh: Aziz Setiawan"></div>
+    <div class="btn-row"><button class="btn" onclick="saveProfil()">💾 Simpan Profil</button></div>
+  </div>
+</section>
+
+<!-- ===== PENGATURAN ===== -->
+<section id="settings" class="page">
+  <button class="back-btn" onclick="showPage('home')">← Beranda</button>
+  <div class="page-title"><h2>⚙️ Pengaturan</h2><p>Tema dan kota jadwal sholat tersimpan otomatis.</p></div>
+  <div class="card">
+    <div class="form-grid">
+      <div class="field"><label>Mode tampilan</label>
+        <select id="setTheme" onchange="setTheme(this.value)"><option value="light">☀️ Terang</option><option value="dark">🌙 Gelap</option></select></div>
+      <div class="field"><label>Kota jadwal sholat</label>
+        <select id="setCity" onchange="changeCity(this.value)"></select></div>
+    </div>
+    <p class="sub" style="margin-top:14px">AzizSetiawan Kalam · gratis tanpa iklan · data tersimpan di perangkatmu.</p>
+    <div class="btn-row"><button class="btn gold" onclick="installApp()">📱 Install Aplikasi</button></div>
+  </div>
+</section>
+</main>
+<footer>Dibuat oleh AZIZ SETIAWAN</footer>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem("azk_"+k));return v??d}catch(e){return d}},set(k,v){localStorage.setItem("azk_"+k,JSON.stringify(v))}};
+function safe(v){return String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function toast(s){const t=$("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
+async function copyText(s){try{await navigator.clipboard.writeText(s);toast("Tersalin 📋")}catch(e){const ta=document.createElement("textarea");ta.value=s;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("Tersalin 📋")}}
+const CITIES={Jakarta:{lat:-6.2088,lon:106.8456},Bandung:{lat:-6.9175,lon:107.6191},Surabaya:{lat:-7.2575,lon:112.7521},Pekalongan:{lat:-6.8886,lon:109.6753},Makassar:{lat:-5.1477,lon:119.4327}};
+let city=store.get("city","Jakarta"); if(!CITIES[city])city="Jakarta";
+const MENUS=[
+ {id:"susun",icon:"🧩",label:"Susun Kalam",bg:"#E3F2E9"},
+ {id:"quran",icon:"📖",label:"Al-Qur'an",bg:"#FFF3D6"},
+ {id:"iqra",icon:"🔤",label:"Iqra & Tajwid",bg:"#E8E4FB"},
+ {id:"doa",icon:"🤲",label:"Doa-Doa",bg:"#FDE8EF"},
+ {id:"dzikir",icon:"📿",label:"Dzikir & Wirid",bg:"#E0F2F7"},
+ {id:"kuis",icon:"🏆",label:"Kuis Hadits",bg:"#FFF0D9"},
+ {id:"ramadhan",icon:"🌙",label:"Ramadhan",bg:"#E4E9FB",badge:"BARU"},
+ {id:"kiblat",icon:"🧭",label:"Arah Kiblat",bg:"#E3F2E9",badge:"BARU"},
+ {id:"umroh",icon:"🕋",label:"Panduan Umroh",bg:"#F3EAD9",badge:"BARU"},
+ {id:"sholat",icon:"🕌",label:"Panduan Sholat",bg:"#E0F2F7",badge:"BARU"},
+ {id:"jenazah",icon:"🌿",label:"Panduan Jenazah",bg:"#EAF3E4",badge:"BARU"},
+ {id:"support",icon:"💛",label:"Support",bg:"#FFF3D6"},
+ {id:"kisah-nabi",icon:"📜",label:"Kisah Nabi",bg:"#EFE9DC",soon:true},
+ {id:"kisah-sahabat",icon:"⭐",label:"Kisah Sahabat",bg:"#EFE9DC",soon:true},
+];
+const menuById=id=>MENUS.find(m=>m.id===id);
+function renderMenuGrid(){
+ $("menuGrid").innerHTML=MENUS.map(m=>`<button class="menu-item ${m.soon?"disabled":""}" onclick="${m.soon?"toast('Segera hadir, insya Allah 🌿')":`showPage('${m.id}')`}">
+  ${m.badge?`<span class="badge">${m.badge}</span>`:""}${m.soon?`<span class="badge soon">SOON</span>`:""}
+  <span class="mi" style="background:${m.bg}">${m.icon}</span>${m.label}${m.soon?'<small style="color:var(--muted);font-weight:650">Coming Soon</small>':""}</button>`).join("");
+}
+function sideItem(id){
+ const m=menuById(id);
+ if(m)return `<button class="side-item ${m.soon?"disabled":""}" onclick="${m.soon?"toast('Segera hadir, insya Allah 🌿')":`showPage('${id}')`}"><span class="si" style="background:${m.bg}">${m.icon}</span>${m.label}${m.soon?'<span class="badge soon" style="position:static;margin-left:auto">SOON</span>':""}</button>`;
+ const extra={home:["🏠","Beranda","#E3F2E9"],profil:["👤","Profil","#E8E4FB"],settings:["⚙️","Pengaturan","#EFE9DC"]}[id];
+ return `<button class="side-item" onclick="showPage('${id}')"><span class="si" style="background:${extra[2]}">${extra[0]}</span>${extra[1]}</button>`;
+}
+function renderSidebar(){
+ const name=store.get("name","Hamba Allah");
+ $("sidebar").innerHTML=`
+  <div style="display:flex;align-items:center;gap:12px;padding:4px 8px">
+    <div class="logo">🕌</div><div><strong style="font-size:15px">AzizSetiawan Kalam</strong>
+    <div style="font-size:12px;color:var(--muted)">Assalamu'alaikum, ${safe(name)}</div></div>
+  </div>
+  <div class="side-title">UTAMA</div>${sideItem("home")}
+  <div class="side-title">AL-QUR'AN &amp; HAFALAN</div>${["susun","quran","iqra"].map(sideItem).join("")}
+  <div class="side-title">IBADAH &amp; WAWASAN</div>${["doa","dzikir","kuis","ramadhan","kiblat","umroh","sholat","jenazah"].map(sideItem).join("")}
+  <div class="side-title">SEGERA HADIR</div>${["kisah-nabi","kisah-sahabat"].map(sideItem).join("")}
+  <div class="side-foot">${sideItem("support")}${sideItem("profil")}${sideItem("settings")}
+   <button class="btn gold" style="width:100%;margin-top:12px" onclick="installApp()">📱 Install Aplikasi</button>
+   <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:14px">AzizSetiawan Kalam · gratis tanpa iklan</p>
+  </div>`;
+}
+function toggleSidebar(open){$("sidebar").classList.toggle("open",open);$("overlay").classList.toggle("show",open)}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ toggleSidebar(false);window.scrollTo({top:0,behavior:"smooth"});
+ if(id==="susun")initSusun(); if(id==="quran")initQuran();
+ if(id==="ramadhan")renderRamadhan(); if(id==="kiblat")renderKiblat();
+ if(id==="profil")renderProfil();
+}
+function setTheme(t){document.body.classList.toggle("dark",t==="dark");store.set("theme",t);$("setTheme").value=t}
+function changeCity(c){city=c;store.set("city",c);syncCitySelects();loadPrayer();toast("Kota jadwal sholat: "+c)}
+function syncCitySelects(){
+ const opts=Object.keys(CITIES).map(c=>`<option ${c===city?"selected":""}>${c}</option>`).join("");
+ $("citySelect").innerHTML=opts;$("setCity").innerHTML=opts;
+}
+/* ===== Jadwal sholat ===== */
+let prayerData=null;
+const FALLBACK={Fajr:"04:35",Sunrise:"05:55",Dhuhr:"11:55",Asr:"15:15",Maghrib:"18:05",Isha:"19:20",Imsak:"04:25"};
+const PRAYER_NAMES=[["Fajr","Subuh"],["Sunrise","Terbit"],["Dhuhr","Dzuhur"],["Asr","Ashar"],["Maghrib","Maghrib"],["Isha","Isya"]];
+async function loadPrayer(){
+ $("nextPrayer").textContent="Memuat jadwal "+city+"…";
+ try{
+  const r=await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=Indonesia&method=20`);
+  const j=await r.json(); prayerData=j.data.timings;
+ }catch(e){prayerData={...FALLBACK}}
+ renderPrayer();
+}
+function renderPrayer(){
+ if(!prayerData)return;
+ const now=new Date(),mins=now.getHours()*60+now.getMinutes();
+ let nextIdx=-1;
+ const list=PRAYER_NAMES.map(([k,label])=>{
+   const t=String(prayerData[k]||"--:--").slice(0,5);const[a,b]=t.split(":").map(Number);
+   return{label,t,total:(a||0)*60+(b||0)};
+ });
+ for(let i=0;i<list.length;i++){if(list[i].total>mins){nextIdx=i;break}}
+ $("prayerTimes").innerHTML=list.map((p,i)=>`<div class="time ${i===nextIdx?"now":""}"><small>${p.label}</small><strong>${p.t}</strong></div>`).join("");
+ if(nextIdx>=0){
+   const diff=list[nextIdx].total-mins;
+   $("nextPrayer").textContent=`${list[nextIdx].label} pukul ${list[nextIdx].t} · ${Math.floor(diff/60)} jam ${diff%60} menit lagi · ${city}`;
+ }else{
+   const fajr=list[0];const diff=(24*60-mins)+fajr.total;
+   $("nextPrayer").textContent=`Subuh pukul ${fajr.t} besok · ${Math.floor(diff/60)} jam ${diff%60} menit lagi · ${city}`;
+ }
+}
+function tickClock(){
+ const now=new Date();
+ $("liveClock").textContent=now.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"}).replace(/\./g,":");
+ $("masehiDate").textContent=now.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ try{$("hijriDate").textContent=new Intl.DateTimeFormat("id-ID-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(now)}catch(e){$("hijriDate").textContent=""}
+ if(now.getSeconds()===0)renderPrayer();
+}
+/* ===== Data surah ===== */
+const FALLBACK_SURAHS=[
+ [1,"Al-Fatihah","Pembukaan",7,"Meccan"],[2,"Al-Baqarah","Sapi Betina",286,"Medinan"],[36,"Ya-Sin","Yasin",83,"Meccan"],
+ [55,"Ar-Rahman","Yang Maha Pengasih",78,"Medinan"],[56,"Al-Waqi'ah","Hari Kiamat",96,"Meccan"],[67,"Al-Mulk","Kerajaan",30,"Meccan"],
+ [78,"An-Naba","Berita Besar",40,"Meccan"],[93,"Ad-Duhaa","Waktu Dhuha",11,"Meccan"],[94,"Ash-Sharh","Kelapangan",8,"Meccan"],
+ [97,"Al-Qadr","Kemuliaan",5,"Meccan"],[105,"Al-Fil","Gajah",5,"Meccan"],[108,"Al-Kawthar","Nikmat yang Banyak",3,"Meccan"],
+ [109,"Al-Kafirun","Orang-Orang Kafir",6,"Meccan"],[110,"An-Nasr","Pertolongan",3,"Medinan"],[112,"Al-Ikhlas","Ikhlas",4,"Meccan"],
+ [113,"Al-Falaq","Waktu Subuh",5,"Meccan"],[114,"An-Nas","Manusia",6,"Meccan"]
+].map(([number,englishName,arti,numberOfAyahs,revelationType])=>({number,englishName,englishNameTranslation:arti,numberOfAyahs,revelationType,name:""}));
+let surahs=null,surahLoading=null;
+function juzOf(n){ // juz awal surah (pendekatan pemetaan umum)
+ const starts=[[1,1],[2,1],[3,3],[4,4],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,11],[12,12],[13,13],[14,13],[15,14],[16,14],[17,15],[18,15],[19,16],[20,16],[21,17],[22,17],[23,18],[24,18],[25,18],[26,19],[27,19],[28,20],[29,20],[30,21],[31,21],[32,21],[33,21],[34,22],[35,22],[36,22],[37,23],[38,23],[39,23],[40,24],[41,24],[42,25],[43,25],[44,25],[45,25],[46,26],[47,26],[48,26],[49,26],[50,26],[51,26],[52,27],[53,27],[54,27],[55,27],[56,27],[57,27],[58,28],[67,29],[78,30]];
+ let j=1;for(const[s,jj]of starts){if(n>=s)j=jj}return j;
+}
+async function loadSurahs(){
+ if(surahs)return surahs;
+ if(!surahLoading)surahLoading=(async()=>{
+  try{const r=await fetch("https://api.alquran.cloud/v1/surah");const j=await r.json();surahs=j.data}
+  catch(e){surahs=FALLBACK_SURAHS}
+  return surahs;
+ })();
+ return surahLoading;
+}
+const listState={susun:{filter:"Semua",ready:false},quran:{filter:"Semua",ready:false}};
+async function initSusun(){await setupSurahList("susun",["Semua","Juz 30","Juz 29","Juz 28"])}
+async function initQuran(){await setupSurahList("quran",["Semua","Makkiyah","Madaniyah"])}
+async function setupSurahList(kind,filters){
+ const st=listState[kind];
+ $(kind+"Chips").innerHTML=filters.map(f=>`<button class="chip ${st.filter===f?"active":""}" onclick="setSurahFilter('${kind}','${f}')">${f}</button>`).join("");
+ if(!st.ready){$(kind+"List").innerHTML='<div class="empty">Memuat daftar surah…</div>';await loadSurahs();st.ready=true}
+ renderSurahList(kind);
+}
+function setSurahFilter(kind,f){listState[kind].filter=f;setupSurahList(kind,kind==="susun"?["Semua","Juz 30","Juz 29","Juz 28"]:["Semua","Makkiyah","Madaniyah"])}
+function renderSurahList(kind){
+ if(!surahs)return;
+ const q=($(kind+"Search").value||"").toLowerCase(),f=listState[kind].filter;
+ const arr=surahs.filter(s=>{
+   if(q&&!s.englishName.toLowerCase().includes(q)&&String(s.number)!==q)return false;
+   if(kind==="susun"&&f.startsWith("Juz"))return juzOf(s.number)===Number(f.slice(4));
+   if(kind==="quran"&&f==="Makkiyah")return s.revelationType==="Meccan";
+   if(kind==="quran"&&f==="Madaniyah")return s.revelationType==="Medinan";
+   return true;
+ });
+ $(kind+"List").innerHTML=arr.length?arr.map(s=>`<button class="row" onclick="${kind==="susun"?`startSusun(${s.number})`:`openSurah(${s.number})`}">
+   <span class="num">${s.number}</span>
+   <span class="grow"><strong>${safe(s.englishName)}</strong><small>${safe(s.englishNameTranslation||"")} · ${s.numberOfAyahs} ayat · ${s.revelationType==="Meccan"?"Makkiyah":"Madaniyah"} · Juz ${juzOf(s.number)}</small></span>
+   <span class="arr" style="font-family:'Traditional Arabic',serif">${safe(s.name||"")}</span></button>`).join("")
+  :'<div class="empty">Tidak ada surah yang cocok.</div>';
+}
+const ayahCache={};
+async function loadAyahs(n){
+ if(ayahCache[n])return ayahCache[n];
+ const r=await fetch(`https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,id.indonesian`);
+ const j=await r.json();
+ const arab=j.data[0],indo=j.data[1];
+ const data={meta:arab,ayahs:arab.ayahs.map((a,i)=>({no:a.numberInSurah,arab:a.text,arti:indo.ayahs[i]?indo.ayahs[i].text:""}))};
+ ayahCache[n]=data;return data;
+}
+/* ===== Baca Al-Qur'an ===== */
+async function openSurah(n){
+ showPage("quran");await initQuran();
+ $("quranListWrap").style.display="none";
+ const box=$("quranRead");box.style.display="block";
+ box.innerHTML='<div class="empty">Memuat ayat…</div>';window.scrollTo({top:0});
+ try{
+  const{meta,ayahs}=await loadAyahs(n);
+  box.innerHTML=`
+   <button class="back-btn" onclick="closeSurah()">← Daftar Surah</button>
+   <div class="card" style="text-align:center;background:linear-gradient(150deg,#083F33,var(--green));color:#fff">
+     <div style="font-size:30px;font-family:'Traditional Arabic',serif">${safe(meta.name)}</div>
+     <h3 style="margin-top:6px">${meta.number}. ${safe(meta.englishName)}</h3>
+     <p style="font-size:12.5px;opacity:.88;margin-top:4px">${safe(meta.englishNameTranslation)} · ${meta.numberOfAyahs} ayat · ${meta.revelationType==="Meccan"?"Makkiyah":"Madaniyah"}</p>
+     ${n!==1&&n!==9?'<div class="arab center" style="color:#FFE9A8">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>':""}
+   </div>
+   ${ayahs.map(a=>`<div class="ayah">
+     <div class="ayah-head"><span class="ayah-no">Ayat ${a.no}</span>
+     <button class="mini-btn" onclick="copyText(${JSON.stringify(a.arab+" — QS. "+meta.englishName+": "+a.no)})">📋 Salin</button></div>
+     <div class="arab">${safe(a.arab)}</div><p class="arti">${safe(a.arti)}</p></div>`).join("")}
+   <div class="btn-row">
+     ${n>1?`<button class="btn ghost" onclick="openSurah(${n-1})">← Surah Sebelumnya</button>`:""}
+     ${n<114?`<button class="btn" onclick="openSurah(${n+1})">Surah Berikutnya →</button>`:""}
+   </div>`;
+ }catch(e){box.innerHTML='<div class="empty">Gagal memuat ayat. Periksa koneksi internet, lalu coba lagi.</div><div class="btn-row"><button class="btn" onclick="openSurah('+n+')">Coba Lagi</button></div>'}
+}
+function closeSurah(){$("quranRead").style.display="none";$("quranListWrap").style.display="block"}
+/* ===== Game Susun Kalam ===== */
+let game=null;
+async function startSusun(n){
+ await initSusun();
+ $("susunListWrap").style.display="none";
+ const box=$("susunGame");box.style.display="block";
+ box.innerHTML='<div class="empty">Menyiapkan ayat…</div>';window.scrollTo({top:0});
+ try{
+  const{meta,ayahs}=await loadAyahs(n);
+  const saved=store.get("susun_"+n,{idx:0,score:0});
+  game={n,meta,ayahs,idx:Math.min(saved.idx,ayahs.length-1),score:saved.score||0,picked:[]};
+  renderGame();
+ }catch(e){box.innerHTML='<div class="empty">Gagal memuat ayat. Periksa koneksi internet, lalu coba lagi.</div><div class="btn-row"><button class="btn" onclick="startSusun('+n+')">Coba Lagi</button></div>'}
+}
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function renderGame(){
+ const{meta,ayahs,idx,score}=game,a=ayahs[idx];
+ const words=a.arab.split(/\s+/).filter(Boolean);
+ game.words=words;game.picked=[];
+ const tiles=shuffle(words.map((w,i)=>({w,i})));
+ game.tiles=tiles;
+ $("susunGame").innerHTML=`
+  <button class="back-btn" onclick="closeSusun()">← Daftar Surah</button>
+  <div class="card">
+    <div class="scorebar"><span>${meta.number}. ${safe(meta.englishName)} · Ayat ${a.no}</span><span>⭐ Skor ${score}</span></div>
+    <div class="progress"><div style="width:${(idx/ayahs.length)*100}%"></div></div>
+    <p class="sub">Ayat ${idx+1} dari ${ayahs.length}. Ketuk kepingan kata sesuai urutan ayat, dari kanan ke kiri.</p>
+    <p class="arti" style="margin-top:12px">💡 Arti: ${safe(a.arti)}</p>
+    <div class="answer-zone" id="answerZone"><span style="color:var(--muted);font-size:13px;direction:ltr">Urutan jawabanmu muncul di sini…</span></div>
+    <div class="tiles" id="tileZone">${tiles.map((t,k)=>`<button class="tile" id="tile${k}" onclick="pickWord(${k})">${safe(t.w)}</button>`).join("")}</div>
+    <div class="feedback" id="gameFeedback"></div>
+    <div class="btn-row">
+      <button class="btn ghost" onclick="undoWord()">↩️ Urungkan</button>
+      <button class="btn ghost" onclick="renderGame()">🔄 Ulangi</button>
+      <button class="btn ghost" onclick="nextAyah(false)">⏭️ Lewati</button>
+      <button class="btn" onclick="checkGame()">✔️ Periksa</button>
+    </div>
+  </div>`;
+}
+function pickWord(k){
+ const t=game.tiles[k];if(game.picked.includes(k))return;
+ game.picked.push(k);$("tile"+k).classList.add("used");
+ $("answerZone").innerHTML=game.picked.map(p=>`<span class="tile">${safe(game.tiles[p].w)}</span>`).join("");
+}
+function undoWord(){
+ const k=game.picked.pop();if(k===undefined)return;
+ $("tile"+k).classList.remove("used");
+ $("answerZone").innerHTML=game.picked.length?game.picked.map(p=>`<span class="tile">${safe(game.tiles[p].w)}</span>`).join(""):'<span style="color:var(--muted);font-size:13px;direction:ltr">Urutan jawabanmu muncul di sini…</span>';
+}
+function checkGame(){
+ const fb=$("gameFeedback");
+ const answer=game.picked.map(p=>game.tiles[p].w).join(" ");
+ const correct=game.words.join(" ");
+ if(game.picked.length<game.words.length){fb.className="feedback bad";fb.textContent="Belum lengkap, susun semua katanya dulu ya.";return}
+ if(answer===correct){
+   game.score+=10;store.set("susun_"+game.n,{idx:game.idx+1,score:game.score});
+   fb.className="feedback ok";fb.innerHTML=`Masya Allah, benar! 🎉 +10 poin. <button class="mini-btn" onclick="nextAyah(true)">Ayat Berikutnya →</button>`;
+ }else{fb.className="feedback bad";fb.textContent="Belum tepat, coba urungkan dan susun lagi ya. Semangat!"}
+}
+function nextAyah(){
+ if(game.idx+1>=game.ayahs.length){
+   store.set("susun_"+game.n,{idx:0,score:game.score});
+   $("susunGame").innerHTML=`<div class="card" style="text-align:center"><div style="font-size:48px">🏆</div>
+    <h3 style="margin-top:8px">Surah ${safe(game.meta.englishName)} Selesai!</h3>
+    <p class="sub">Skor akhirmu: ⭐ ${game.score}. Barakallahu fiik!</p>
+    <div class="btn-row"><button class="btn ghost" onclick="closeSusun()">Pilih Surah Lain</button>
+    <button class="btn" onclick="startSusun(${game.n})">Main Lagi</button></div></div>`;
+   return;
+ }
+ game.idx++;store.set("susun_"+game.n,{idx:game.idx,score:game.score});renderGame();
+}
+function closeSusun(){$("susunGame").style.display="none";$("susunListWrap").style.display="block"}
+/* ===== Iqra & Tajwid ===== */
+const HIJAIYAH=[["ا","Alif","a"],["ب","Ba","ba"],["ت","Ta","ta"],["ث","Tsa","tsa"],["ج","Jim","ja"],["ح","Ha","ha"],["خ","Kha","kha"],["د","Dal","da"],["ذ","Dzal","dza"],["ر","Ra","ra"],["ز","Zai","za"],["س","Sin","sa"],["ش","Syin","sya"],["ص","Shad","sha"],["ض","Dhad","dha"],["ط","Tha","tha"],["ظ","Zha","zha"],["ع","Ain","'a"],["غ","Ghain","gha"],["ف","Fa","fa"],["ق","Qaf","qa"],["ك","Kaf","ka"],["ل","Lam","la"],["م","Mim","ma"],["ن","Nun","na"],["و","Wau","wa"],["ه","Ha","ha"],["ي","Ya","ya"]];
+let hurufQuiz=null;
+function renderIqra(){
+ showHuruf(1);
+ $("hijaiyahGrid").innerHTML=HIJAIYAH.map((h,i)=>`<button class="huruf" onclick="showHuruf(${i})"><span class="h">${h[0]}</span><small>${h[1]}</small></button>`).join("");
+ const jilid=[["Jilid 1","Mengenal huruf hijaiyah berharakat fathah, dibaca tanpa mengeja."],["Jilid 2","Huruf sambung dan bacaan panjang (mad) dasar."],["Jilid 3","Harakat kasrah, dhammah, dan tanwin."],["Jilid 4","Huruf mati (sukun) dan bacaan dengung dasar."],["Jilid 5","Tajwid lanjutan: waqaf, idgham, dan ikhfa."],["Jilid 6","Latihan membaca ayat Al-Qur'an dengan tajwid lengkap."]];
+ $("iqraJilid").innerHTML=jilid.map((j,i)=>`<div class="row" style="margin-top:9px"><span class="num">${i+1}</span><span class="grow"><strong>${j[0]}</strong><small>${j[1]}</small></span></div>`).join("");
+ const tajwid=[
+  ["Nun Mati & Tanwin","Bertemu huruf halqi (ء ه ع ح غ خ) dibaca jelas (izhar). Bertemu ي ن م و dibaca dengung melebur (idgham bighunnah), bertemu ل ر melebur tanpa dengung. Bertemu ب berubah menjadi mim (iqlab). Selain itu dibaca samar berdengung (ikhfa)."],
+  ["Mim Mati","Bertemu ب dibaca samar berdengung (ikhfa syafawi). Bertemu م melebur dengung (idgham mitsli). Selain itu dibaca jelas (izhar syafawi)."],
+  ["Mad (Bacaan Panjang)","Mad thabi'i dibaca 2 harakat. Mad wajib muttashil dan mad jaiz munfashil dibaca 4–5 harakat. Mad lazim dibaca 6 harakat."],
+  ["Qalqalah","Huruf ق ط ب ج د yang mati dibaca memantul. Pantulan lebih kuat bila di akhir ayat (qalqalah kubra)."],
+  ["Waqaf","Berhenti di akhir ayat atau pada tanda waqaf. Tanda مـ wajib berhenti, لا tidak boleh berhenti, ج boleh berhenti atau lanjut."]];
+ $("tajwidList").innerHTML=tajwid.map(t=>`<details class="acc"><summary>${t[0]}</summary><div class="acc-body">${t[1]}</div></details>`).join("");
+ newHurufQuiz();
+}
+function showHuruf(i){
+ const h=HIJAIYAH[i];
+ $("hurufDetail").innerHTML=`<div class="big-huruf">${h[0]}</div><h3>Huruf ${h[1]}</h3><p class="sub">Bunyi: “${h[2]}” · huruf ke-${i+1} dari 28</p>`;
+}
+function newHurufQuiz(){
+ const idx=Math.floor(Math.random()*HIJAIYAH.length);
+ const opts=shuffle([idx,...shuffle(HIJAIYAH.map((_,i)=>i).filter(i=>i!==idx)).slice(0,3)]);
+ hurufQuiz={idx,score:hurufQuiz?hurufQuiz.score:0,total:hurufQuiz?hurufQuiz.total:0,answered:false};
+ $("hurufQuiz").innerHTML=`<div class="scorebar"><span>Huruf apa ini?</span><span>⭐ ${hurufQuiz.score}/${hurufQuiz.total}</span></div>
+  <div class="big-huruf">${HIJAIYAH[idx][0]}</div>
+  ${opts.map(i=>`<button class="opt" onclick="answerHuruf(${i},this)">${HIJAIYAH[i][1]}</button>`).join("")}
+  <div class="feedback" id="hurufFeedback"></div>`;
+}
+function answerHuruf(i,btn){
+ if(hurufQuiz.answered)return;hurufQuiz.answered=true;hurufQuiz.total++;
+ const ok=i===hurufQuiz.idx;if(ok)hurufQuiz.score++;
+ btn.classList.add(ok?"correct":"wrong");
+ const fb=$("hurufFeedback");fb.className="feedback "+(ok?"ok":"bad");
+ fb.innerHTML=`${ok?"Benar! 🎉":"Belum tepat, itu huruf "+HIJAIYAH[hurufQuiz.idx][1]+"."} <button class="mini-btn" onclick="newHurufQuiz()">Soal Berikutnya →</button>`;
+}
+/* ===== Doa-Doa ===== */
+const DOA=[
+ ["Pagi & Petang","Doa Pagi Hari","أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ","Ashbahnaa wa ashbahal mulku lillah","Kami memasuki pagi dan kerajaan hanya milik Allah."],
+ ["Pagi & Petang","Doa Petang Hari","أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ","Amsainaa wa amsal mulku lillah","Kami memasuki petang dan kerajaan hanya milik Allah."],
+ ["Pagi & Petang","Sayyidul Istighfar","اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ","Allahumma anta rabbii laa ilaaha illaa anta, khalaqtanii wa anaa 'abduk","Ya Allah, Engkau Tuhanku, tiada tuhan selain Engkau, Engkau menciptakanku dan aku hamba-Mu."],
+ ["Makan & Minum","Doa Sebelum Makan","بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ","Bismillaahi wa 'alaa barakatillaah","Dengan nama Allah dan atas berkah Allah."],
+ ["Makan & Minum","Doa Sesudah Makan","الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ","Alhamdu lillaahil ladzii ath'amanaa wa saqaanaa wa ja'alanaa muslimiin","Segala puji bagi Allah yang memberi kami makan dan minum serta menjadikan kami muslim."],
+ ["Makan & Minum","Doa Lupa Membaca Bismillah","بِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ","Bismillaahi fii awwalihi wa aakhirihi","Dengan nama Allah pada awal dan akhirnya."],
+ ["Perjalanan","Doa Naik Kendaraan","سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ","Subhaanal ladzii sakhkhara lanaa haadzaa wa maa kunnaa lahu muqriniin","Maha Suci Allah yang menundukkan kendaraan ini untuk kami, padahal kami tidak mampu menguasainya."],
+ ["Perjalanan","Doa Keluar Rumah","بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ","Bismillaahi tawakkaltu 'alallaah, laa hawla wa laa quwwata illaa billaah","Dengan nama Allah, aku bertawakal kepada Allah, tiada daya dan kekuatan kecuali dengan Allah."],
+ ["Perjalanan","Doa Masuk Rumah","بِسْمِ اللَّهِ وَلَجْنَا وَبِسْمِ اللَّهِ خَرَجْنَا وَعَلَى رَبِّنَا تَوَكَّلْنَا","Bismillaahi walajnaa wa bismillaahi kharajnaa wa 'alaa rabbinaa tawakkalnaa","Dengan nama Allah kami masuk, dengan nama Allah kami keluar, dan kepada Tuhan kami bertawakal."],
+ ["Tidur & Bangun","Doa Sebelum Tidur","بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا","Bismikallaahumma amuutu wa ahyaa","Dengan nama-Mu ya Allah aku mati dan aku hidup."],
+ ["Tidur & Bangun","Doa Bangun Tidur","الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ","Alhamdu lillaahil ladzii ahyaanaa ba'da maa amaatanaa wa ilaihin nusyuur","Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami, dan kepada-Nya kami dibangkitkan."],
+ ["Tidur & Bangun","Doa Mimpi Buruk","أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ","A'uudzu billaahi minasy syaithaanir rajiim","Aku berlindung kepada Allah dari setan yang terkutuk."],
+ ["Masjid","Doa Masuk Masjid","اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ","Allaahummaftah lii abwaaba rahmatik","Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu."],
+ ["Masjid","Doa Keluar Masjid","اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ","Allaahumma innii as-aluka min fadlik","Ya Allah, sesungguhnya aku memohon karunia-Mu."],
+ ["Masjid","Doa Mendengar Adzan","اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ","Allaahumma rabba haadzihid da'watit taammah wash shalaatil qaa-imah, aati Muhammadanil wasiilata wal fadiilah","Ya Allah Tuhan seruan yang sempurna dan sholat yang ditegakkan, berikanlah kepada Muhammad wasilah dan keutamaan."],
+ ["Orang Tua","Doa untuk Kedua Orang Tua","رَّبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا","Rabbighfir lii wa liwaalidayya warhamhumaa kamaa rabbayaanii shaghiiraa","Ya Tuhanku, ampunilah aku dan kedua orang tuaku, sayangilah mereka sebagaimana mereka menyayangiku di waktu kecil."],
+ ["Orang Tua","Doa Kebaikan Dunia Akhirat","رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","Rabbanaa aatinaa fid dunyaa hasanah wa fil aakhirati hasanah wa qinaa 'adzaaban naar","Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka."],
+ ["Orang Tua","Doa Mohon Ilmu Bermanfaat","اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا","Allaahumma innii as-aluka 'ilman naafi'an wa rizqan thayyiban wa 'amalan mutaqabbalan","Ya Allah, aku memohon ilmu yang bermanfaat, rezeki yang baik, dan amal yang diterima."],
+ ["Pagi & Petang","Doa Memohon Kesehatan","اللَّهُمَّ عَافِنِي فِي بَدَنِي اللَّهُمَّ عَافِنِي فِي سَمْعِي اللَّهُمَّ عَافِنِي فِي بَصَرِي","Allaahumma 'aafinii fii badanii, allaahumma 'aafinii fii sam'ii, allaahumma 'aafinii fii basharii","Ya Allah, sehatkanlah badanku, pendengaranku, dan penglihatanku."],
+ ["Perjalanan","Doa Safar","اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا","Allaahu akbar, allaahu akbar, allaahu akbar, subhaanal ladzii sakhkhara lanaa haadzaa","Allah Mahabesar (3x), Mahasuci Allah yang menundukkan kendaraan ini untuk kami."],
+];
+let doaFilter="Semua";
+function renderDoa(){
+ const cats=["Semua",...new Set(DOA.map(d=>d[0]))];
+ $("doaChips").innerHTML=cats.map(c=>`<button class="chip ${doaFilter===c?"active":""}" onclick="doaFilter='${c}';renderDoa()">${c}</button>`).join("");
+ const q=($("doaSearch").value||"").toLowerCase();
+ const arr=DOA.filter(d=>(doaFilter==="Semua"||d[0]===doaFilter)&&(d[1].toLowerCase().includes(q)||d[4].toLowerCase().includes(q)));
+ $("doaList").innerHTML=arr.length?arr.map(d=>`<div class="card">
+   <div class="ayah-head"><h3>${d[1]}</h3><span class="ayah-no">${d[0]}</span></div>
+   <div class="arab">${d[2]}</div><p class="latin">${d[3]}</p><p class="arti">${d[4]}</p>
+   <div class="btn-row"><button class="btn ghost" onclick="copyText(${JSON.stringify(d[1]+"\n"+d[2]+"\n"+d[3]+"\n"+d[4])})">📋 Salin Doa</button></div></div>`).join("")
+  :'<div class="empty">Tidak ada doa yang cocok.</div>';
+}
+/* ===== Dzikir ===== */
+const DZIKIR={
+ "Pagi":[["Ayat Kursi","ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ","Allaahu laa ilaaha illaa huwal hayyul qayyuum","Allah, tiada tuhan selain Dia, Yang Mahahidup lagi terus-menerus mengurus makhluk-Nya. (QS. Al-Baqarah: 255)",1],
+  ["Subhanallah wa bihamdih","سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","Subhaanallaahi wa bihamdih","Mahasuci Allah dan segala puji bagi-Nya.",100],
+  ["Laa ilaaha illallah","لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ","Laa ilaaha illallaahu wahdahu laa syariika lah","Tiada tuhan selain Allah semata, tiada sekutu bagi-Nya.",10],
+  ["Istighfar","أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ","Astaghfirullaaha wa atuubu ilaih","Aku memohon ampun kepada Allah dan bertobat kepada-Nya.",100]],
+ "Petang":[["Ayat Kursi","ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ","Allaahu laa ilaaha illaa huwal hayyul qayyuum","Allah, tiada tuhan selain Dia, Yang Mahahidup lagi terus-menerus mengurus makhluk-Nya. (QS. Al-Baqarah: 255)",1],
+  ["Bismillahilladzi","بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ","Bismillaahil ladzii laa yadhurru ma'asmihi syai-un fil ardhi wa laa fis samaa","Dengan nama Allah yang bersama nama-Nya tidak ada sesuatu pun yang membahayakan di bumi dan di langit.",3],
+  ["Radhiitu billaah","رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ نَبِيًّا","Radhiitu billaahi rabban wa bil islaami diinan wa bi Muhammadin nabiyyaa","Aku ridha Allah sebagai Tuhan, Islam sebagai agama, dan Muhammad sebagai nabi.",3],
+  ["Subhanallah wa bihamdih","سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","Subhaanallaahi wa bihamdih","Mahasuci Allah dan segala puji bagi-Nya.",100]],
+ "Setelah Sholat":[["Istighfar","أَسْتَغْفِرُ اللَّهَ","Astaghfirullaah","Aku memohon ampun kepada Allah.",3],
+  ["Subhanallah","سُبْحَانَ اللَّهِ","Subhaanallaah","Mahasuci Allah.",33],
+  ["Alhamdulillah","الْحَمْدُ لِلَّهِ","Alhamdu lillaah","Segala puji bagi Allah.",33],
+  ["Allahu Akbar","اللَّهُ أَكْبَرُ","Allaahu akbar","Allah Mahabesar.",33],
+  ["Laa ilaaha illallah","لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","Laa ilaaha illallaahu wahdahu laa syariika lah, lahul mulku wa lahul hamdu wa huwa 'alaa kulli syai-in qadiir","Tiada tuhan selain Allah semata, tiada sekutu bagi-Nya, milik-Nya kerajaan dan pujian, Dia Mahakuasa atas segala sesuatu.",1]],
+};
+let dzikirTab="Pagi",dzikirCounts={},tasbih={count:0,label:"Subhanallah"};
+function renderDzikir(){
+ const tabs=[...Object.keys(DZIKIR),"Tasbih Digital"];
+ $("dzikirTabs").innerHTML=tabs.map(t=>`<button class="tab ${dzikirTab===t?"active":""}" onclick="dzikirTab='${t}';renderDzikir()">${t}</button>`).join("");
+ if(dzikirTab==="Tasbih Digital"){
+  const labels=["Subhanallah","Alhamdulillah","Allahu Akbar","Laa ilaaha illallah","Astaghfirullah","Shalawat Nabi"];
+  $("dzikirBody").innerHTML=`<div class="card tasbih">
+    <div class="chips" style="justify-content:center">${labels.map(l=>`<button class="chip ${tasbih.label===l?"active":""}" onclick="tasbih.label='${l}';tasbih.count=0;renderDzikir()">${l}</button>`).join("")}</div>
+    <div class="count">${tasbih.count}</div><p class="sub">${tasbih.label}</p>
+    <button class="tap" onclick="tasbih.count++;renderDzikir()">📿</button>
+    <p class="sub">Ketuk lingkaran untuk menghitung</p>
+    <div class="btn-row"><button class="btn ghost" onclick="tasbih.count=0;renderDzikir()">↺ Reset</button></div></div>`;
+  return;
+ }
+ $("dzikirBody").innerHTML=`<div class="card">${DZIKIR[dzikirTab].map((d,i)=>{
+   const key=dzikirTab+"_"+i,c=dzikirCounts[key]||0,done=c>=d[4];
+   return `<div class="dzikir-item">
+    <div class="ayah-head"><h3>${d[0]}</h3><span class="ayah-no">${done?"✔ Selesai":c+" / "+d[4]+"×"}</span></div>
+    <div class="arab">${d[1]}</div><p class="latin">${d[2]}</p><p class="arti">${d[3]}</p>
+    <div class="progress"><div style="width:${Math.min(c/d[4]*100,100)}%"></div></div>
+    <div class="btn-row"><button class="btn ${done?"ghost":""}" onclick="countDzikir('${key}',${d[4]})">${done?"Sudah Selesai ✔":"Hitung +1"}</button>
+    <button class="btn ghost" onclick="dzikirCounts['${key}']=0;renderDzikir()">↺ Ulang</button></div></div>`;
+ }).join("")}</div>`;
+}
+function countDzikir(key,target){
+ dzikirCounts[key]=Math.min((dzikirCounts[key]||0)+1,target);
+ if(dzikirCounts[key]>=target)toast("Alhamdulillah, selesai ✔");
+ renderDzikir();
+}
+/* ===== Kuis Hadits ===== */
+const KUIS=[
+ ["“Sesungguhnya amal itu tergantung pada niatnya.” Hadits ini diriwayatkan oleh…",["Muslim","Bukhari & Muslim","Abu Dawud","Tirmidzi"],1,"Hadits niat diriwayatkan oleh Bukhari dan Muslim dari Umar bin Khattab."],
+ ["“Sebaik-baik kalian adalah yang mempelajari Al-Qur'an dan mengajarkannya.” (HR. …)",["Bukhari","Muslim","Ibnu Majah","Nasa'i"],0,"Diriwayatkan oleh Bukhari dari Utsman bin Affan."],
+ ["“Kebersihan adalah sebagian dari iman.” (HR. …)",["Bukhari","Tirmidzi","Muslim","Ahmad"],2,"Diriwayatkan oleh Muslim dari Abu Malik Al-Asy'ari."],
+ ["“Tidak beriman salah seorang dari kalian hingga ia mencintai saudaranya seperti mencintai dirinya sendiri.” (HR. …)",["Bukhari & Muslim","Abu Dawud","Darimi","Hakim"],0,"Hadits tentang kesempurnaan iman, muttafaq 'alaih."],
+ ["“Barang siapa beriman kepada Allah dan hari akhir, hendaklah ia berkata baik atau diam.” (HR. …)",["Tirmidzi","Bukhari & Muslim","Ibnu Hibban","Baihaqi"],1,"Hadits adab berbicara, muttafaq 'alaih."],
+ ["“Senyummu di hadapan saudaramu adalah sedekah.” (HR. …)",["Muslim","Bukhari","Tirmidzi","Malik"],2,"Diriwayatkan oleh Tirmidzi dari Abu Dzar."],
+ ["“Islam dibangun di atas lima perkara…” Perkara pertama yang disebutkan adalah…",["Sholat","Zakat","Syahadat","Puasa"],2,"Syahadat, kemudian sholat, zakat, haji, dan puasa Ramadhan. (HR. Bukhari & Muslim)"],
+ ["“Sholat berjamaah lebih utama daripada sholat sendiri sebanyak… derajat.”",["10","27","40","70"],1,"27 derajat. (HR. Bukhari & Muslim)"],
+ ["“Barang siapa membaca satu huruf dari Kitab Allah, baginya satu kebaikan, dan satu kebaikan dilipatgandakan… kali.”",["10","50","100","700"],0,"Dilipatgandakan menjadi sepuluh kebaikan. (HR. Tirmidzi)"],
+ ["“Orang yang paling baik di antara kalian adalah yang paling baik akhlaknya.” (HR. …)",["Muslim","Bukhari","Abu Dawud","Ahmad"],1,"Diriwayatkan oleh Bukhari dari Abdullah bin Amr."],
+ ["“Tangan di atas lebih baik daripada tangan di bawah.” Maksud tangan di atas adalah…",["Yang meminta","Yang memberi","Yang berdoa","Yang bersalaman"],1,"Tangan yang memberi lebih baik daripada yang meminta. (HR. Bukhari & Muslim)"],
+ ["“Barang siapa menempuh jalan untuk menuntut ilmu, Allah mudahkan baginya jalan menuju…”",["Rezeki","Surga","Kemuliaan","Kemenangan"],1,"Jalan menuju surga. (HR. Muslim)"],
+ ["“Dua kalimat yang ringan di lisan, berat di timbangan, dicintai Ar-Rahman: …”",["Alhamdulillah & Allahu Akbar","Subhanallahi wa bihamdih, Subhanallahil 'azhim","Laa ilaaha illallah","Astaghfirullah"],1,"HR. Bukhari & Muslim dari Abu Hurairah."],
+ ["“Agama itu adalah nasihat.” (HR. …)",["Bukhari","Muslim","Tirmidzi","Nasa'i"],1,"Diriwayatkan oleh Muslim dari Tamim Ad-Dari."],
+ ["“Malu adalah sebagian dari iman.” (HR. …)",["Bukhari & Muslim","Abu Dawud","Ibnu Majah","Darimi"],0,"Muttafaq 'alaih dari Abu Hurairah."],
+ ["“Barang siapa berpuasa Ramadhan karena iman dan mengharap pahala, diampuni dosa-dosanya yang telah lalu.” (HR. …)",["Muslim","Bukhari & Muslim","Tirmidzi","Ahmad"],1,"Muttafaq 'alaih."],
+];
+let kuis=null;
+function startKuis(){kuis={idx:0,score:0,answered:false};renderKuis()}
+function renderKuis(){
+ if(!kuis){startKuis();return}
+ if(kuis.idx>=KUIS.length){
+  $("kuisBody").innerHTML=`<div style="text-align:center"><div style="font-size:52px">🏆</div>
+   <h3 style="margin-top:8px">Kuis Selesai!</h3><p class="sub">Skor akhirmu: ⭐ ${kuis.score} dari ${KUIS.length*10} (${kuis.score/10} benar)</p>
+   <div class="btn-row"><button class="btn" onclick="startKuis()">🔄 Ulangi Kuis</button></div></div>`;return;
+ }
+ const q=KUIS[kuis.idx];kuis.answered=false;
+ $("kuisBody").innerHTML=`<div class="scorebar"><span>Soal ${kuis.idx+1} dari ${KUIS.length}</span><span>⭐ ${kuis.score}</span></div>
+  <div class="progress"><div style="width:${kuis.idx/KUIS.length*100}%"></div></div>
+  <p style="font-size:15.5px;font-weight:700;line-height:1.6">${q[0]}</p>
+  ${q[1].map((o,i)=>`<button class="opt" onclick="answerKuis(${i},this)">${"ABCD"[i]}. ${o}</button>`).join("")}
+  <div class="feedback" id="kuisFeedback"></div>`;
+}
+function answerKuis(i,btn){
+ if(kuis.answered)return;kuis.answered=true;
+ const q=KUIS[kuis.idx],ok=i===q[2];if(ok)kuis.score+=10;
+ btn.classList.add(ok?"correct":"wrong");
+ if(!ok)document.querySelectorAll("#kuisBody .opt")[q[2]].classList.add("correct");
+ const fb=$("kuisFeedback");fb.className="feedback "+(ok?"ok":"bad");
+ fb.innerHTML=`${ok?"Benar! 🎉 +10 poin.":"Belum tepat."} ${q[3]} <button class="mini-btn" onclick="kuis.idx++;renderKuis()">${kuis.idx+1>=KUIS.length?"Lihat Hasil":"Soal Berikutnya →"}</button>`;
+}
+/* ===== Ramadhan ===== */
+const AMALAN=["Sholat wajib berjamaah","Sholat Tarawih","Baca Al-Qur'an","Dzikir pagi & petang","Sedekah","Sholat Dhuha","Berdoa sebelum berbuka","Qiyamul lail / Tahajud"];
+function ramadhanTarget(){
+ // 1 Ramadhan 1448 H diperkirakan 18 Februari 2027
+ return new Date(2027,1,18);
+}
+function renderRamadhan(){
+ const now=new Date(),target=ramadhanTarget();
+ const days=Math.ceil((target-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
+ const khatam=store.get("khatam",{target:1,done:[]});
+ const amalan=store.get("amalan_"+now.toDateString(),[]);
+ const t=prayerData||FALLBACK;
+ const rows=[["Imsak",t.Imsak],["Subuh",t.Fajr],["Terbit",t.Sunrise],["Dzuhur",t.Dhuhr],["Ashar",t.Asr],["Maghrib / Berbuka",t.Maghrib],["Isya / Tarawih",t.Isha]];
+ $("ramadhanBody").innerHTML=`
+  <div class="card" style="text-align:center;background:linear-gradient(150deg,#1B2A4A,#0B5C4B);color:#fff">
+    <div style="font-size:44px">🌙</div>
+    <h3 style="margin-top:6px">${days>0?days+" hari lagi menuju Ramadhan 1448 H":days===0?"Hari ini 1 Ramadhan 1448 H 🎉":"Ramadhan 1448 H telah berlalu"}</h3>
+    <p style="font-size:12.5px;opacity:.9;margin-top:5px">Perkiraan 1 Ramadhan: ${target.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})} (menunggu penetapan pemerintah)</p>
+  </div>
+  <div class="card"><h3>🕐 Imsakiyah Hari Ini · ${city}</h3>
+    <table class="imsak">${rows.map(r=>`<tr><td>${r[0]}</td><td>${String(r[1]||"--:--").slice(0,5)}</td></tr>`).join("")}</table>
+    <p class="sub">Ganti kota di Beranda atau Pengaturan untuk jadwal kota lain.</p></div>
+  <div class="card"><h3>📖 Target Khatam Al-Qur'an</h3>
+    <div class="form-grid" style="margin-top:13px">
+      <div class="field"><label>Target khatam (kali)</label><input type="number" id="khatamTarget" min="1" max="10" value="${khatam.target}"></div>
+      <div class="field"><label>&nbsp;</label><button class="btn" style="width:100%" onclick="saveKhatamTarget()">Simpan Target</button></div>
+    </div>
+    <p class="sub" style="margin-top:12px">Centang juz yang sudah dibaca. Untuk ${khatam.target}× khatam dalam 30 hari, baca sekitar ${khatam.target} juz per hari.</p>
+    <div class="progress"><div style="width:${khatam.done.length/30*100}%"></div></div>
+    <p class="sub"><strong>${khatam.done.length} dari 30 juz</strong> selesai (${Math.round(khatam.done.length/30*100)}%)</p>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px">
+      ${Array.from({length:30},(_,i)=>`<button class="chip ${khatam.done.includes(i+1)?"active":""}" style="padding:10px 0" onclick="toggleJuz(${i+1})">${i+1}</button>`).join("")}
+    </div></div>
+  <div class="card"><h3>✅ Ceklist Amalan Hari Ini</h3>
+    ${AMALAN.map((a,i)=>`<label class="check-row"><input type="checkbox" ${amalan.includes(i)?"checked":""} onchange="toggleAmalan(${i},this.checked)">${a}</label>`).join("")}
+    <p class="sub" style="margin-top:10px">${amalan.length} dari ${AMALAN.length} amalan hari ini. Semangat!</p></div>`;
+}
+function saveKhatamTarget(){
+ const k=store.get("khatam",{target:1,done:[]});
+ k.target=Math.min(10,Math.max(1,Number($("khatamTarget").value)||1));
+ store.set("khatam",k);renderRamadhan();toast("Target khatam tersimpan 📖");
+}
+function toggleJuz(j){
+ const k=store.get("khatam",{target:1,done:[]});
+ k.done=k.done.includes(j)?k.done.filter(x=>x!==j):[...k.done,j];
+ store.set("khatam",k);renderRamadhan();
+}
+function toggleAmalan(i,on){
+ const key="amalan_"+new Date().toDateString();
+ let a=store.get(key,[]);a=on?[...new Set([...a,i])]:a.filter(x=>x!==i);
+ store.set(key,a);renderRamadhan();
+}
+/* ===== Kiblat ===== */
+function qiblaBearing(lat,lon){
+ const kaabaLat=21.4225*Math.PI/180,kaabaLon=39.8262*Math.PI/180;
+ const phi=lat*Math.PI/180,dLon=kaabaLon-lon*Math.PI/180;
+ const y=Math.sin(dLon),x=Math.cos(phi)*Math.tan(kaabaLat)-Math.sin(phi)*Math.cos(dLon);
+ return (Math.atan2(y,x)*180/Math.PI+360)%360;
+}
+let compassHandler=null;
+function renderKiblat(){
+ const c=CITIES[city],bearing=qiblaBearing(c.lat,c.lon);
+ $("kiblatBody").innerHTML=`
+  <div style="text-align:center">
+    <h3>Arah Kiblat dari ${city}</h3>
+    <p class="sub">${bearing.toFixed(1)}° dari arah Utara (searah jarum jam), menghadap ke Barat Laut</p>
+    <div class="compass"><span class="n">U</span>
+      <div class="needle" id="qiblaNeedle" style="transform:translateY(-100%) rotate(${bearing}deg)"><span class="kaaba">🕋</span></div>
+      <div class="hub"></div></div>
+    <p class="sub" id="compassNote">Jarum emas menunjuk arah Ka'bah. Hadapkan HP-mu ke Utara, lalu putar badan mengikuti jarum.</p>
+    <div class="btn-row"><button class="btn" onclick="enableCompass(${bearing})">🧭 Aktifkan Kompas HP</button></div>
+    <div class="field" style="margin-top:16px;text-align:left"><label>Ganti kota</label>
+      <select onchange="changeCity(this.value);renderKiblat()">${Object.keys(CITIES).map(x=>`<option ${x===city?"selected":""}>${x}</option>`).join("")}</select></div>
+  </div>`;
+}
+async function enableCompass(bearing){
+ const note=$("compassNote");
+ try{
+  if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){
+    const p=await DeviceOrientationEvent.requestPermission();
+    if(p!=="granted"){note.textContent="Izin kompas ditolak. Gunakan jarum statis di atas dengan menghadap Utara.";return}
+  }
+  if(compassHandler)window.removeEventListener("deviceorientationabsolute",compassHandler);
+  compassHandler=e=>{
+    let heading=e.webkitCompassHeading;
+    if(heading===undefined&&e.alpha!==null)heading=360-e.alpha;
+    if(heading===undefined)return;
+    const needle=$("qiblaNeedle");if(!needle)return;
+    needle.style.transform=`translateY(-100%) rotate(${bearing-heading}deg)`;
+    note.textContent="Kompas aktif. Putar HP-mu sampai jarum emas lurus ke atas, itulah arah kiblat.";
+  };
+  window.addEventListener("deviceorientationabsolute",compassHandler);
+  window.addEventListener("deviceorientation",compassHandler);
+  note.textContent="Kompas diaktifkan. Putar HP-mu perlahan…";
+ }catch(err){note.textContent="Kompas tidak tersedia di perangkat ini. Gunakan jarum statis di atas dengan menghadap Utara."}
+}
+/* ===== Umroh ===== */
+let thawaf=0,sai=0;
+function renderUmroh(){
+ const steps=[
+  ["1. Ihram & Miqat","Mandi, memakai pakaian ihram, berniat umroh di miqat sambil membaca talbiyah: لَبَّيْكَ اللَّهُمَّ عُمْرَةً (Labbaikallaahumma 'umrah). Selama ihram hindari larangan seperti memotong rambut/kuku, memakai wangi-wangian, dan bertengkar."],
+  ["2. Thawaf","Mengelilingi Ka'bah 7 putaran berlawanan arah jarum jam, dimulai dari Hajar Aswad. Laki-laki disunnahkan idhthiba' dan raml pada 3 putaran pertama. Berdoa di antara Rukun Yamani dan Hajar Aswad: رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً."],
+  ["3. Sholat & Minum Zamzam","Setelah thawaf, sholat 2 rakaat di belakang Maqam Ibrahim bila memungkinkan, lalu minum air zamzam sambil berdoa."],
+  ["4. Sa'i","Berjalan 7 kali antara bukit Shafa dan Marwah, dimulai dari Shafa dan berakhir di Marwah. Laki-laki berlari kecil di antara dua tanda hijau."],
+  ["5. Tahallul","Mencukur atau memendekkan rambut. Dengan ini umroh selesai dan larangan ihram gugur."],
+  ["6. Ziarah Madinah","Bila berkesempatan, ziarah ke Masjid Nabawi, sholat di Raudhah, dan salam kepada Rasulullah ﷺ di makam beliau dengan adab."]];
+ $("umrohBody").innerHTML=steps.map(s=>`<details class="acc"><summary>${s[0]}</summary><div class="acc-body">${s[1]}</div></details>`).join("")+`
+  <div class="card" style="text-align:center"><h3>🔢 Penghitung Putaran</h3>
+   <div class="form-grid" style="margin-top:15px">
+     <div><p class="sub"><strong>Thawaf</strong></p><div style="font-size:52px;font-weight:900;color:var(--green)">${thawaf}<span style="font-size:20px;color:var(--muted)">/7</span></div>
+       <div class="btn-row"><button class="btn" onclick="thawaf=Math.min(7,thawaf+1);renderUmroh()">+ Putaran</button>
+       <button class="btn ghost" onclick="thawaf=0;renderUmroh()">↺</button></div></div>
+     <div><p class="sub"><strong>Sa'i</strong></p><div style="font-size:52px;font-weight:900;color:var(--green)">${sai}<span style="font-size:20px;color:var(--muted)">/7</span></div>
+       <div class="btn-row"><button class="btn" onclick="sai=Math.min(7,sai+1);renderUmroh()">+ Putaran</button>
+       <button class="btn ghost" onclick="sai=0;renderUmroh()">↺</button></div></div>
+   </div>
+   ${thawaf>=7&&sai>=7?'<p class="sub" style="margin-top:12px;font-weight:800">Alhamdulillah, thawaf dan sa\'i selesai 🎉</p>':""}
+  </div>`;
+}
+/* ===== Sholat ===== */
+const SHOLAT={
+ "Wajib":[["Subuh","2 rakaat","Fajar hingga terbit matahari"],["Dzuhur","4 rakaat","Matahari tergelincir hingga bayangan sama panjang"],["Ashar","4 rakaat","Bayangan sama panjang hingga matahari menguning"],["Maghrib","3 rakaat","Matahari terbenam hingga mega merah hilang"],["Isya","4 rakaat","Mega merah hilang hingga tengah malam"]],
+ "Sunnah":[["Rawatib Qabliyah","2 rakaat","Sebelum sholat wajib tertentu"],["Rawatib Ba'diyah","2 rakaat","Sesudah sholat wajib tertentu"],["Dhuha","2–12 rakaat","Setelah matahari naik hingga sebelum Dzuhur"],["Tahajud","2 rakaat salam","Sepertiga malam terakhir"],["Witir","1/3/5 rakaat","Penutup sholat malam"],["Tarawih","8/20 rakaat","Malam bulan Ramadhan"]],
+ "Insidental":[["Jenazah","4 takbir","Tanpa rukuk dan sujud"],["Idul Fitri","2 rakaat","Pagi 1 Syawal"],["Idul Adha","2 rakaat","Pagi 10 Dzulhijjah"],["Istisqa","2 rakaat","Memohon hujan"],["Gerhana","2 rakaat","Saat gerhana matahari/bulan"],["Istikharah","2 rakaat","Memohon petunjuk pilihan"]],
+};
+const BACAAN=[
+ ["Niat & Takbiratul Ihram","اللَّهُ أَكْبَرُ","Allaahu akbar","Allah Mahabesar. Niat di dalam hati, angkat kedua tangan sejajar telinga/bahu."],
+ ["Doa Iftitah","اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ","Allaahumma baa'id bainii wa baina khathaayaaya kamaa baa'adta bainal masyriqi wal maghrib","Ya Allah, jauhkanlah aku dari kesalahan-kesalahanku sebagaimana Engkau menjauhkan timur dan barat."],
+ ["Al-Fatihah","بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ الرَّحْمَٰنِ الرَّحِيمِ مَالِكِ يَوْمِ الدِّينِ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ","Bismillaahir rahmaanir rahiim, alhamdu lillaahi rabbil 'aalamiin, ar-rahmaanir rahiim, maaliki yaumid diin, iyyaaka na'budu wa iyyaaka nasta'iin, ihdinash shiraathal mustaqiim, shiraathal ladziina an'amta 'alaihim ghairil maghdhuubi 'alaihim wa ladh dhaalliin","Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang. Segala puji bagi Allah Tuhan semesta alam… (QS. Al-Fatihah 1–7)"],
+ ["Rukuk","سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهِ","Subhaana rabbiyal 'azhiimi wa bihamdih","Mahasuci Tuhanku Yang Mahaagung dan segala puji bagi-Nya. (3×)"],
+ ["I'tidal","سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ، رَبَّنَا وَلَكَ الْحَمْدُ","Sami'allaahu liman hamidah, rabbanaa wa lakal hamd","Allah mendengar orang yang memuji-Nya. Ya Tuhan kami, bagi-Mu segala puji."],
+ ["Sujud","سُبْحَانَ رَبِّيَ الْأَعْلَى وَبِحَمْدِهِ","Subhaana rabbiyal a'laa wa bihamdih","Mahasuci Tuhanku Yang Mahatinggi dan segala puji bagi-Nya. (3×)"],
+ ["Duduk di Antara Dua Sujud","رَبِّ اغْفِرْ لِي وَارْحَمْنِي وَاجْبُرْنِي وَارْفَعْنِي وَارْزُقْنِي وَاهْدِنِي وَعَافِنِي وَاعْفُ عَنِّي","Rabbighfir lii warhamnii wajburnii warfa'nii warzuqnii wahdinii wa 'aafinii wa'fu 'annii","Ya Tuhanku, ampunilah aku, sayangilah aku, cukupilah kekuranganku, angkatlah derajatku, berilah rezeki, petunjuk, kesehatan, dan maafkanlah aku."],
+ ["Tasyahud Akhir","التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلَّهِ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ","At-tahiyyaatul mubaarakaatush shalawaatuth thayyibaatu lillaah, as-salaamu 'alaika ayyuhan nabiyyu wa rahmatullaahi wa barakaatuh, as-salaamu 'alainaa wa 'alaa 'ibaadillaahish shaalihiin, asyhadu an laa ilaaha illallaah wa asyhadu anna Muhammadan rasuulullaah","Segala penghormatan, keberkahan, sholawat, dan kebaikan hanya untuk Allah. Salam sejahtera untukmu wahai Nabi… Aku bersaksi tiada tuhan selain Allah dan Muhammad adalah utusan Allah."],
+ ["Shalawat & Salam","اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ","Allaahumma shalli 'alaa Muhammad wa 'alaa aali Muhammad","Ya Allah, limpahkan shalawat kepada Muhammad dan keluarga Muhammad. Diakhiri salam ke kanan dan ke kiri: Assalaamu'alaikum wa rahmatullaah."],
+];
+let sholatTab="Wajib";
+function renderSholat(){
+ $("sholatTabs").innerHTML=Object.keys(SHOLAT).map(t=>`<button class="tab ${sholatTab===t?"active":""}" onclick="sholatTab='${t}';renderSholat()">${t}</button>`).join("");
+ $("sholatBody").innerHTML=SHOLAT[sholatTab].map(s=>`<div class="row" style="margin-top:9px"><span class="num">🕌</span>
+   <span class="grow"><strong>Sholat ${s[0]}</strong><small>${s[2]}</small></span><span class="ayah-no">${s[1]}</span></div>`).join("")+`
+  <div class="section-head"><h2>Urutan Gerakan &amp; Bacaan</h2><p>Ketuk tiap tahap untuk membaca bacaannya.</p></div>
+  ${BACAAN.map((b,i)=>`<details class="acc"><summary>${i+1}. ${b[0]}</summary><div class="acc-body">
+    <div class="arab">${b[1]}</div><p class="latin">${b[2]}</p><p class="arti">${b[3]}</p></div></details>`).join("")}`;
+}
+/* ===== Jenazah ===== */
+function renderJenazah(){
+ const steps=[
+  ["1. Memandikan Jenazah","Dilakukan oleh yang sejenis (suami/istri boleh memandikan pasangannya). Mandikan minimal 1 kali merata, disunnahkan ganjil 3/5/7 kali, dimulai dari anggota wudhu, sisi kanan, dengan air dan daun bidara/sabun, terakhir air kapur barus. Aurat jenazah tetap ditutup."],
+  ["2. Mengkafani","Laki-laki dikafani 3 lapis kain putih, perempuan 5 lapis. Kain diberi wewangian, jenazah diletakkan di atasnya, tangan di atas dada/perut, lalu dibungkus dan diikat di kepala, tengah, dan kaki."],
+  ["3. Menyolatkan Jenazah","Berdiri, 4 takbir tanpa rukuk dan sujud:<br>• Takbir 1: membaca Al-Fatihah.<br>• Takbir 2: shalawat kepada Nabi ﷺ.<br>• Takbir 3: doa untuk mayit.<br>• Takbir 4: doa penutup, lalu salam.<br><span class='latin'>Allaahummaghfir lahu warhamhu wa 'aafihi wa'fu 'anhu</span> — Ya Allah, ampunilah dia, sayangilah dia, sejahterakan dan maafkanlah dia."],
+  ["4. Menguburkan","Jenazah diantar dan dimasukkan ke liang lahat menghadap kiblat, ikatan kafan dilepas, ditutup papan/batu, lalu ditimbun tanah. Disunnahkan berdoa dan memohonkan keteguhan untuk mayit setelah penguburan."],
+  ["5. Doa untuk Mayit","<div class='arab'>اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ وَأَكْرِمْ نُزُلَهُ وَوَسِّعْ مُدْخَلَهُ</div><p class='latin'>Allaahummaghfir lahu warhamhu wa 'aafihi wa'fu 'anhu wa akrim nuzulahu wa wassi' mudkhalah</p><p class='arti'>Ya Allah, ampunilah dia, sayangilah dia, sejahterakan dan maafkanlah dia, muliakan tempat singgahnya dan lapangkan kuburnya. (Untuk perempuan: lahaa, warhamhaa, dan seterusnya.)</p>"]];
+ $("jenazahBody").innerHTML=steps.map(s=>`<details class="acc"><summary>${s[0]}</summary><div class="acc-body">${s[1]}</div></details>`).join("");
+}
+/* ===== Profil, Support, Install ===== */
+function renderProfil(){
+ const name=store.get("name","Hamba Allah");
+ $("profilNameView").textContent=name;$("profilName").value=name==="Hamba Allah"?"":name;
+ $("profilAvatar").textContent=name.trim()?name.trim()[0].toUpperCase():"🕌";
+ const susunTotal=Object.keys(localStorage).filter(k=>k.startsWith("azk_susun_")).length;
+ $("profilProgress").textContent=susunTotal?`Progres Susun Kalam tersimpan di ${susunTotal} surah · kota ${city}`:`Kota jadwal sholat: ${city}`;
+}
+function saveProfil(){
+ const name=$("profilName").value.trim()||"Hamba Allah";
+ store.set("name",name);renderSidebar();renderProfil();toast("Profil tersimpan 👤");
+}
+async function shareApp(){
+ const data={title:"AzizSetiawan Kalam",text:"Belajar Al-Qur'an, hadits, dan dzikir gratis tanpa iklan di AzizSetiawan Kalam",url:location.href};
+ if(navigator.share){try{await navigator.share(data)}catch(e){}}
+ else copyText(location.href);
+}
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e});
+async function installApp(){
+ if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null}
+ else toast("Di Chrome: menu ⋮ lalu 'Tambahkan ke layar utama' / 'Instal aplikasi'.");
+}
+/* ===== Init ===== */
+function init(){
+ setTheme(store.get("theme","light"));
+ syncCitySelects();renderMenuGrid();renderSidebar();
+ renderIqra();renderDoa();renderDzikir();startKuis();renderUmroh();renderSholat();renderJenazah();
+ tickClock();setInterval(tickClock,1000);loadPrayer();
+ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+init();
+</script>
+</body>
+</html>
