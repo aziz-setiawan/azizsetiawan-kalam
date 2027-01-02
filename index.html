@@ -190,6 +190,33 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 10px 6px
 .font-btn{min-width:44px;height:38px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:900;font-size:15px}
 .read-time{color:var(--muted);font-size:12.5px;font-weight:750}
 
+
+/* ===== Mushaf ===== */
+.mushaf-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.mushaf-tools select,.mushaf-tools input{padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700;font-size:13px;max-width:46vw}
+.mushaf-book{display:flex;gap:0;justify-content:center;direction:ltr}
+.mushaf-page{flex:1;max-width:560px;background:linear-gradient(180deg,#FFFDF4,#FBF3DC);color:#241A0E;border:1px solid #E3D3A8;border-radius:10px;padding:18px 20px 14px;box-shadow:0 14px 34px rgba(90,64,20,.18);min-height:62vh;display:flex;flex-direction:column}
+.mushaf-book.spread{flex-direction:row-reverse}.mushaf-book.spread .mushaf-page{max-width:50%}
+.mushaf-book.spread .mushaf-page:first-child{border-radius:3px 10px 10px 3px;box-shadow:inset 18px 0 24px -18px rgba(90,64,20,.45),0 14px 34px rgba(90,64,20,.18)}
+.mushaf-book.spread .mushaf-page:last-child{border-radius:10px 3px 3px 10px;box-shadow:inset -18px 0 24px -18px rgba(90,64,20,.45),0 14px 34px rgba(90,64,20,.18)}
+body.dark .mushaf-page{background:linear-gradient(180deg,#20281F,#171E18);color:#F3EAD2;border-color:#3A4A3C}
+.mushaf-head{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:#8A6D2F;border-bottom:1px solid #E3D3A8;padding-bottom:8px;margin-bottom:12px}
+body.dark .mushaf-head{color:#D9BE7A;border-color:#3A4A3C}
+.mushaf-text{flex:1;direction:rtl;text-align:justify;text-justify:inter-word;font-family:"Traditional Arabic","Amiri","Scheherazade New",serif;line-height:2.15}
+.mushaf-ayah{cursor:pointer;border-radius:6px}
+.mushaf-ayah:active,.mushaf-ayah.sel{background:rgba(242,183,5,.28)}
+.ayah-mark{display:inline-grid;place-items:center;width:1.55em;height:1.55em;margin:0 .18em;border:1.6px solid #B8912F;border-radius:50%;font-size:.52em;line-height:1;color:#8A6D2F;vertical-align:middle;background:rgba(242,183,5,.12)}
+body.dark .ayah-mark{color:#E8CF8F;border-color:#C9A84C}
+.surah-head{margin:14px 0 8px;text-align:center;border:1.6px solid #B8912F;border-radius:12px;padding:8px;background:linear-gradient(90deg,rgba(242,183,5,.16),rgba(11,92,75,.10),rgba(242,183,5,.16))}
+.surah-head .sname{font-family:"Traditional Arabic","Amiri",serif;font-size:1.25em;font-weight:700}
+.surah-head .smeta{font-size:11px;font-weight:800;color:#8A6D2F;direction:ltr}
+.bismillah{text-align:center;font-family:"Traditional Arabic","Amiri",serif;margin:4px 0 10px}
+.mushaf-foot{text-align:center;margin-top:12px;font-weight:900;color:#8A6D2F;font-size:13px}
+body.dark .mushaf-foot{color:#D9BE7A}
+.mushaf-nav{display:flex;gap:9px;margin-top:14px}.mushaf-nav .btn{flex:1}
+.arti-panel{margin-top:12px}
+@media(orientation:landscape) and (max-height:520px){.mushaf-page{min-height:0}.app{max-width:1180px;padding-top:6px}#quran .page-title{display:none}.mushaf-tools{margin:4px 0}}
+
 </style>
 </head>
 <body>
@@ -287,8 +314,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 10px 6px
 <!-- ===== AL-QUR'AN ===== -->
 <section id="quran" class="page">
   <button class="back-btn" onclick="showPage('home')">← Beranda</button>
-  <div class="page-title"><h2>📖 Al-Qur'an</h2><p>Baca 114 surah lengkap dengan terjemahan Bahasa Indonesia.</p></div>
+  <div class="page-title"><h2>📖 Al-Qur'an</h2><p>Baca seperti mushaf cetak: halaman demi halaman, dua halaman berdampingan saat landscape. </p></div>
   <div id="quranListWrap">
+    <div class="btn-row" style="margin:0 0 12px"><button class="btn" onclick="openMushaf()">📖 Buka Mushaf / Lanjutkan Bacaan</button></div>
     <input class="search" id="quranSearch" placeholder="Cari nama surah…" oninput="renderSurahList('quran')">
     <div class="chips" id="quranChips"></div>
     <div class="list" id="quranList"></div>
@@ -439,7 +467,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 10px 6px
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const APP_VERSION="1.3.0";
+const APP_VERSION="1.4.0";
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem("azk_"+k));return v??d}catch(e){return d}},set(k,v){localStorage.setItem("azk_"+k,JSON.stringify(v))}};
 function safe(v){return String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function toast(s){const t=$("toast");t.textContent=s;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
@@ -621,7 +649,7 @@ function renderMenuGrid(){
   ${m.badge?`<span class="badge">${m.badge}</span>`:""}
   <span class="mi" style="background:${m.bg}">${m.icon}</span>${m.label}<small>${menuDesc(m)}</small></button>`).join("");
 }
-const SIDE_SUB={home:"Jadwal sholat & menu",susun:"Game hafalan ayat",quran:"Baca & terjemahan",iqra:"Hijaiyah, jilid & kuis",doa:"Kumpulan doa harian",dzikir:"Pagi, petang & tasbih",kuis:"Tebak hadits acak",ramadhan:"Imsakiyah & Khatam",kiblat:"Kompas & Ka'bah 3D",umroh:"Manasik & Thawaf",sholat:"Wajib, Sunnah & Insidental",jenazah:"Mandikan s/d Kuburkan","kisah-nabi":"25 kisah nabi","kisah-sahabat":"20 kisah sahabat",support:"Dukung aplikasi",profil:"Nama & progres",settings:"Tema & lokasi"};
+const SIDE_SUB={home:"Jadwal sholat & menu",susun:"Game hafalan ayat",quran:"Baca mushaf",iqra:"Hijaiyah, jilid & kuis",doa:"Kumpulan doa harian",dzikir:"Pagi, petang & tasbih",kuis:"Tebak hadits acak",ramadhan:"Imsakiyah & Khatam",kiblat:"Kompas & Ka'bah 3D",umroh:"Manasik & Thawaf",sholat:"Wajib, Sunnah & Insidental",jenazah:"Mandikan s/d Kuburkan","kisah-nabi":"25 kisah nabi","kisah-sahabat":"20 kisah sahabat",support:"Dukung aplikasi",profil:"Nama & progres",settings:"Tema & lokasi"};
 function sideItem(id){
  const m=menuById(id);
  const extra={home:["🏠","Beranda","#E3F2E9"],profil:["👤","Login / Profil","#E8E4FB"],settings:["⚙️","Pengaturan","#EFE9DC"],support:["💛","Support Us","#FFF3D6"]}[id];
@@ -768,35 +796,102 @@ async function loadAyahs(n){
  const r=await fetch(`https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,id.indonesian`);
  const j=await r.json();
  const arab=j.data[0],indo=j.data[1];
- const data={meta:arab,ayahs:arab.ayahs.map((a,i)=>({no:a.numberInSurah,arab:a.text,arti:indo.ayahs[i]?indo.ayahs[i].text:""}))};
+ const data={meta:arab,ayahs:arab.ayahs.map((a,i)=>({no:a.numberInSurah,arab:a.text,arti:indo.ayahs[i]?indo.ayahs[i].text:"",page:a.page,juz:a.juz}))};
  ayahCache[n]=data;return data;
 }
-/* ===== Baca Al-Qur'an ===== */
+/* ===== Baca Al-Qur'an (mushaf) ===== */
 async function openSurah(n){
  showPage("quran");await initQuran();
  $("quranListWrap").style.display="none";
  const box=$("quranRead");box.style.display="block";
- box.innerHTML='<div class="empty">Memuat ayat…</div>';window.scrollTo({top:0});
+ box.innerHTML='<div class="empty">Memuat mushaf…</div>';window.scrollTo({top:0});
  try{
-  const{meta,ayahs}=await loadAyahs(n);
-  box.innerHTML=`
-   <button class="back-btn" onclick="closeSurah()">← Daftar Surah</button>
-   <div class="card" style="text-align:center;background:linear-gradient(150deg,#083F33,var(--green));color:#fff">
-     <div style="font-size:30px;font-family:'Traditional Arabic',serif">${safe(meta.name)}</div>
-     <h3 style="margin-top:6px">${meta.number}. ${safe(meta.englishName)}</h3>
-     <p style="font-size:12.5px;opacity:.88;margin-top:4px">${safe(meta.englishNameTranslation)} · ${meta.numberOfAyahs} ayat · ${meta.revelationType==="Meccan"?"Makkiyah":"Madaniyah"}</p>
-     ${n!==1&&n!==9?'<div class="arab center" style="color:#FFE9A8">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>':""}
-   </div>
-   ${ayahs.map(a=>`<div class="ayah">
-     <div class="ayah-head"><span class="ayah-no">Ayat ${a.no}</span>
-     <button class="mini-btn" onclick="copyText(${JSON.stringify(a.arab+" — QS. "+meta.englishName+": "+a.no)})">📋 Salin</button></div>
-     <div class="arab">${safe(a.arab)}</div><p class="arti">${safe(a.arti)}</p></div>`).join("")}
-   <div class="btn-row">
-     ${n>1?`<button class="btn ghost" onclick="openSurah(${n-1})">← Surah Sebelumnya</button>`:""}
-     ${n<114?`<button class="btn" onclick="openSurah(${n+1})">Surah Berikutnya →</button>`:""}
-   </div>`;
+  const{ayahs}=await loadAyahs(n);
+  mushaf.sel=null;
+  await openMushaf(ayahs.length&&ayahs[0].page?ayahs[0].page:1);
  }catch(e){box.innerHTML='<div class="empty">Gagal memuat ayat. Periksa koneksi internet, lalu coba lagi.</div><div class="btn-row"><button class="btn" onclick="openSurah('+n+')">Coba Lagi</button></div>'}
 }
+
+/* ===== Mushaf (halaman seperti mushaf cetak) ===== */
+const JUZ_START_PAGE=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
+const pageCache={};
+let mushaf={page:1,font:store.get("mushaf_font",26),arti:store.get("mushaf_arti",false),sel:null};
+function arabNum(n){return String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])}
+function isSpread(){return window.matchMedia("(orientation: landscape) and (min-width: 700px)").matches}
+async function loadPage(p){
+ if(pageCache[p])return pageCache[p];
+ const r=await fetch(`https://api.alquran.cloud/v1/page/${p}/quran-uthmani`);
+ const ja=await r.json();
+ const data={page:p,ayahs:ja.data.ayahs.map(a=>({no:a.numberInSurah,arab:a.text,juz:a.juz,surah:a.surah}))};
+ pageCache[p]=data;return data;
+}
+async function openMushaf(page){
+ showPage("quran");await initQuran();
+ $("quranListWrap").style.display="none";
+ const box=$("quranRead");box.style.display="block";
+ mushaf.page=Math.min(604,Math.max(1,page||store.get("mushaf_page",1)));
+ await renderMushaf();window.scrollTo({top:0});
+}
+function mushafPageHTML(data){
+ const surahsOnPage=[...new Map(data.ayahs.map(a=>[a.surah.number,a.surah])).values()];
+ const juz=data.ayahs.length?data.ayahs[0].juz:"";
+ let body="",lastSurah=null;
+ for(const a of data.ayahs){
+  if(a.surah.number!==lastSurah&&a.no===1){
+   body+=`<div class="surah-head"><div class="sname">${safe(a.surah.name)}</div><div class="smeta">${a.surah.number}. ${safe(a.surah.englishName)} · ${a.surah.numberOfAyahs} ayat · ${a.surah.revelationType==="Meccan"?"Makkiyah":"Madaniyah"}</div></div>`;
+   if(a.surah.number!==1&&a.surah.number!==9)body+=`<div class="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>`;
+  }
+  lastSurah=a.surah.number;
+  let text=a.arab;
+  if(a.no===1&&a.surah.number!==1&&a.surah.number!==9){const w=text.split(/\s+/);if(w.length>4)text=w.slice(4).join(" ")}
+  const key=a.surah.number+":"+a.no;
+  body+=`<span class="mushaf-ayah ${mushaf.sel===key?"sel":""}" >${safe(text)}<span class="ayah-mark">${arabNum(a.no)}</span></span> `;
+ }
+ return `<div class="mushaf-page">
+  <div class="mushaf-head"><span>Juz ${juz}</span><span>${surahsOnPage.map(s=>safe(s.englishName)).join(" · ")}</span></div>
+  <div class="mushaf-text" style="font-size:${mushaf.font}px">${body}</div>
+  <div class="mushaf-foot">۞ ${data.page} ۞</div></div>`;
+}
+async function renderMushaf(){
+ const box=$("quranRead");
+ const spread=isSpread();
+ let start=mushaf.page;
+ if(spread&&start%2===0)start=start-1; // halaman ganjil di kanan seperti mushaf
+ const pages=spread?[start,start+1].filter(p=>p<=604):[mushaf.page];
+ box.innerHTML='<div class="empty">Memuat halaman mushaf…</div>';
+ try{
+  const datas=await Promise.all(pages.map(loadPage));
+  store.set("mushaf_page",mushaf.page);
+  const surahOpts=(surahs||[]).map(s=>`<option value="${s.number}">${s.number}. ${safe(s.englishName)}</option>`).join("");
+  const juzOpts=JUZ_START_PAGE.map((p,i)=>`<option value="${i+1}">Juz ${i+1}</option>`).join("");
+  let artiHTML="";
+  box.innerHTML=`
+   <button class="back-btn" onclick="closeSurah()">← Daftar Surah</button>
+   <div class="mushaf-tools">
+     <select aria-label="Lompat ke surah" onchange="if(this.value)openSurah(Number(this.value))"><option value="">Lompat Surah…</option>${surahOpts}</select>
+     <select aria-label="Lompat ke juz" onchange="if(this.value)openMushaf(JUZ_START_PAGE[Number(this.value)-1])"><option value="">Lompat Juz…</option>${juzOpts}</select>
+     <input type="number" min="1" max="604" placeholder="Hal. 1-604" aria-label="Lompat ke halaman" onchange="if(this.value)openMushaf(Number(this.value))">
+     <button class="font-btn" onclick="mushafFont(-2)" aria-label="Perkecil huruf">A−</button>
+     <button class="font-btn" onclick="mushafFont(2)" aria-label="Perbesar huruf">A+</button>
+   </div>
+   <p class="sub">Halaman ${pages.join("–")} dari 604 · geser layar atau tombol untuk pindah halaman. Putar HP jadi landscape untuk dua halaman berdampingan seperti mushaf.</p>
+   <div class="mushaf-book ${spread?"spread":""}" id="mushafBook">${datas.map(mushafPageHTML).join("")}</div>
+   ${artiHTML}
+   <div class="mushaf-nav">
+     <button class="btn" onclick="mushafNav(1)" ${mushaf.page>=604?"disabled":""}>◀ Halaman Berikutnya</button>
+     <button class="btn ghost" onclick="mushafNav(-1)" ${mushaf.page<=1?"disabled":""}>Halaman Sebelumnya ▶</button>
+   </div>`;
+  const book=$("mushafBook");let tx=null;
+  book.addEventListener("touchstart",e=>{tx=e.changedTouches[0].clientX},{passive:true});
+  book.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(dx>60)mushafNav(1);else if(dx<-60)mushafNav(-1)},{passive:true});
+ }catch(e){box.innerHTML='<div class="empty">Gagal memuat halaman mushaf. Periksa koneksi internet, lalu coba lagi.</div><div class="btn-row"><button class="btn" onclick="renderMushaf()">Coba Lagi</button></div>'}
+}
+function mushafNav(dir){const step=isSpread()?2:1;mushaf.sel=null;mushaf.page=Math.min(604,Math.max(1,mushaf.page+dir*step));renderMushaf();window.scrollTo({top:0})}
+function mushafFont(d){mushaf.font=Math.min(40,Math.max(18,mushaf.font+d));store.set("mushaf_font",mushaf.font);renderMushaf()}
+function toggleMushafArti(){mushaf.arti=!mushaf.arti;store.set("mushaf_arti",mushaf.arti);renderMushaf()}
+function tapAyah(key){mushaf.sel=mushaf.sel===key?null:key;renderMushaf()}
+let mushafResizeT=null;
+window.addEventListener("resize",()=>{if($("quranRead").style.display!=="block"||!$("mushafBook"))return;clearTimeout(mushafResizeT);mushafResizeT=setTimeout(renderMushaf,250)});
 function closeSurah(){$("quranRead").style.display="none";$("quranListWrap").style.display="block"}
 /* ===== Game Susun Kalam ===== */
 let game=null;
@@ -1254,6 +1349,7 @@ function openWhatsNew(){
  openModal(modalHead("Apa yang Baru?",APP_VERSION)+`<div class="modal-body">
   <p class="sub">Assalamu'alaikum! Pembaruan AzizSetiawan Kalam kali ini:</p>
   <ul>
+   <li>📖 <strong>Bacaan Al-Qur'an kini seperti mushaf cetak!</strong> — halaman kertas krem, nomor ayat dalam lingkaran, header surah/juz, geser untuk pindah halaman, lompat surah/juz/halaman, ukuran huruf bisa diatur. Putar HP jadi landscape untuk dua halaman berdampingan.</li>
    <li>📜 <strong>Kisah Nabi &amp; Kisah Sahabat kini panjang dan detail!</strong> — 25 kisah nabi dan 20 kisah sahabat ditulis lebar seperti buku cerita, hikmah berpoin-poin, ada perkiraan waktu baca dan tombol A−/A+ untuk mengatur ukuran huruf.</li>
    <li>📍 <strong>Lokasi Seluruh Indonesia</strong> — cari semua kota/kabupaten untuk jadwal sholat &amp; kiblat, plus tombol GPS "Pakai lokasi saya".</li>
    <li>🧭 <strong>Arah Kiblat</strong> — derajat persis dari lokasimu, kompas HP.</li>
